@@ -1,0 +1,4 @@
+# LF line endings in every checkout (the shell scripts do not run with CRLF)
+* text=auto eol=lf
+*.nc binary
+*.npz binary

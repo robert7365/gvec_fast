@@ -1,0 +1,372 @@
+====================================================================================================================================
+%%% Sys date : 2026-12-28 15:21:30
+====================================================================================================================================
+*    - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   *
+*   - - - - - - - - - - - - GGGGGGGGGGGGGGG - VVVVVVVV  - - - -  VVVVVVVV - EEEEEEEEEEEEEEEEEEEEEE  - - - - CCCCCCCCCCCCCCC - -    *
+*    - - - - - - - - - - GGGG::::::::::::G - V::::::V  - - - -  V::::::V - E::::::::::::::::::::E  - - - CCCC::::::::::::C - - -   *
+*   - - - - - - - - - GGG:::::::::::::::G - V::::::V  - - - -  V::::::V - E::::::::::::::::::::E  - - CCC:::::::::::::::C - - -    *
+*    - - - - - - -  GG:::::GGGGGGGG::::G - V::::::V  - - - -  V::::::V - EEE:::::EEEEEEEEE::::E  -  CC:::::CCCCCCCC::::C - - - -   *
+*   - - - - - - - GG:::::GG  - - GGGGGG -  V:::::V  - - - -  V:::::V  - - E:::::E - - - EEEEEE  - CC:::::CC - -  CCCCCC - - - -    *
+*    - - - - - - G:::::GG  - - - - - - - - V:::::V - - - - V:::::V - - - E:::::E - - - - - - - - C:::::CC  - - - - - - - - - - -   *
+*   - - - - - - G:::::G - - - - - - - - -  V:::::V  - -  V:::::V  - - - E:::::EEEEEEEEEEE - - - C:::::C - - - - - - - - - - - -    *
+*    - - - - - G:::::G -  GGGGGGGGGG - - - V:::::V - - V:::::V - - - - E:::::::::::::::E - - - C:::::C - - - - - - - - - - - - -   *
+*   - - - - - G:::::G -  G::::::::G - - -  V:::::V   V:::::V  - - - - E:::::::::::::::E - - - C:::::C - - - - - - - - - - - - -    *
+*    - - - - G:::::G -  GGGGG::::G - - - - V:::::V V:::::V - - - - - E:::::EEEEEEEEEEE - - - C:::::C - - - - - - - - - - - - - -   *
+*   - - - - G:::::G - - -  G::::G - - - -  V:::::V:::::V  - - - - - E:::::E - - - - - - - - C:::::C - - - - - - - - - - - - - -    *
+*    - - -  G:::::G  - -  G::::G - - - - - V:::::::::V - - - - - - E:::::E - - - EEEEEE  -  C:::::C  - -  CCCCCC - - - - - - - -   *
+*   - - - - G::::::GGGGGGG::::G - - - - -  V:::::::V  - - - - - EEE:::::EEEEEEEEE::::E  - - C::::::CCCCCCC::::C - - - - - - - -    *
+*    - - - - G:::::::::::::::G - - - - - - V:::::V - - - - - - E::::::::::::::::::::E  - - - C:::::::::::::::C - - - - - - - - -   *
+*   - - - - - GG::::GGGG::::G - - - - - -  V:::V  - - - - - - E::::::::::::::::::::E  - - - - CC::::::::::::C - - - - - - - - -    *
+*    - - - - -  GGGG  GGGGGG - - - - - - - VVV - - - - - - - EEEEEEEEEEEEEEEEEEEEEE  - - - - -  CCCCCCCCCCCC - - - - - - - - - -   *
+*   - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -    *
+====================================================================================================================================
+   Number of OpenMP threads :      8
+====================================================================================================================================
+GIT_BRANCH: 'HEAD' ,GIT_HASH: 'a29d55d48776a135a1987cfb2026d001e3005957'
+ THIS IS AN OUTPUT OF THE GVEC OPTIONS USED IN CMAKE:
+   CMAKE-OPTION :                CMAKE_HOSTNAME  :                                         
+   CMAKE-OPTION :              CMAKE_BUILD_TYPE  :                                  Release
+   CMAKE-OPTION :        CMAKE_Fortran_COMPILER  :                        /usr/bin/gfortran
+   CMAKE-OPTION :              CMAKE_C_COMPILER  :                              /usr/bin/cc
+   CMAKE-OPTION :            CMAKE_CXX_COMPILER  :                             /usr/bin/c++
+   CMAKE-OPTION :                  COMPILE_GVEC  :                                       On
+   CMAKE-OPTION :    COMPILE_GVEC_AS_STATIC_LIB  :                                       On
+   CMAKE-OPTION :      COMPILE_GVEC_TO_CASTOR3D  :                                      OFF
+   CMAKE-OPTION :          COMPILE_GVEC_TO_GENE  :                                      OFF
+   CMAKE-OPTION :          COMPILE_GVEC_TO_HOPR  :                                      OFF
+   CMAKE-OPTION :         COMPILE_GVEC_TO_JOREK  :                                      OFF
+   CMAKE-OPTION :                COMPILE_PYGVEC  :                                      OFF
+   CMAKE-OPTION :            COMPILE_SRC_PYGVEC  :                                       ON
+   CMAKE-OPTION :  GVEC_ADD_COMPILE_FLAGS_MACHIN :                            -march=native
+   CMAKE-OPTION :               GVEC_BINARY_DIR  :         ~/gvec_v151/build_omp
+   CMAKE-OPTION :                 GVEC_FIX_HMAP  :                                      off
+   CMAKE-OPTION :             GVEC_IS_TOP_LEVEL  :                                       ON
+   CMAKE-OPTION :               GVEC_SOURCE_DIR  :                   ~/gvec_v151
+   CMAKE-OPTION :           LINK_GVEC_TO_NETCDF  :                                       On
+   CMAKE-OPTION :                  USE_FTIMINGS  :                                      OFF
+   CMAKE-OPTION :                       USE_MPI  :                                      OFF
+   CMAKE-OPTION :                    USE_OPENMP  :                                       ON
+   CMAKE-OPTION :                    USE_VISU_J  :                                      off
+====================================================================================================================================
+ | Reading from file "parameter.ini":
+ |                        testdbg |                                 F | DEFAULT | 
+ |                      testlevel |                                -1 | DEFAULT | 
+INIT OUTPUT ...
+ |                    ProjectName |     GVEC_Frenet_QH_NFP7_UNTWISTED | *CUSTOM | 
+... DONE
+====================================================================================================================================
+INIT ANALYZE ...
+ |                         visu1D |                                -1 | DEFAULT | 
+ |                         visu2D |                                -1 | DEFAULT | 
+ |                         visu3D |                                -1 | DEFAULT | 
+ |                    outfileType |                                12 | *CUSTOM | 
+ |                       visu_min |         Real array of size (   3) | DEFAULT |  0.00 0.00 0.00
+ |                       visu_max |         Real array of size (   3) | DEFAULT |  1.00 1.00 1.00
+ |                         SFLout |                                -1 | DEFAULT | 
+... DONE
+====================================================================================================================================
+INIT MHD3D ...
+ |           whichInitEquilibrium |                                 0 | *CUSTOM | 
+ |                  MinimizerType |                                 0 | *CUSTOM | 
+ |                    PrecondType |                                 1 | *CUSTOM | 
+ |                     dW_allowed |                       0.10000E-09 | DEFAULT | 
+ |                        maxIter |                               100 | *CUSTOM | 
+ |                     outputIter |                               100 | *CUSTOM | 
+ |                        logIter |                                20 | *CUSTOM | 
+ |                     nLogScreen |                                 1 | DEFAULT | 
+ |                   minimize_tol |                       0.10000E-09 | *CUSTOM | 
+ |                       start_dt |                       0.40000E+00 | *CUSTOM | 
+ |                doCheckDistance |                                 F | DEFAULT | 
+ |                    doCheckAxis |                                 T | DEFAULT | 
+ |                        fac_nyq |                                -1 | *CUSTOM | 
+ |                        init_LA |                                 F | *CUSTOM | 
+ |                     which_hmap |                                20 | *CUSTOM | 
+    INIT HMAP :: FRENET FRAME OF A CLOSED CURVE . GET PARAMETERS:
+ |                       hmap_nfp |                                 7 | *CUSTOM | 
+ |                     hmap_n_max |                                19 | *CUSTOM | 
+ |                     hmap_nvisu |                                -1 | *CUSTOM | 
+ |                        hmap_rc |         Real array of size (  20) | *CUSTOM |  1.00 0.26 0.07 0.02 0.01 0.00 0.00 0.00
+                                                                                 |  0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00
+                                                                                 |  0.00 0.00 0.00 0.00
+ |                        hmap_rs |         Real array of size (  20) | DEFAULT |  0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00
+                                                                                 |  0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00
+                                                                                 |  0.00 0.00 0.00 0.00
+ |                        hmap_zc |         Real array of size (  20) | DEFAULT |  0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00
+                                                                                 |  0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00
+                                                                                 |  0.00 0.00 0.00 0.00
+ |                        hmap_zs |         Real array of size (  20) | *CUSTOM |  0.00 0.26 0.07 0.02 0.01 0.00 0.00 0.00
+                                                                                 |  0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00
+                                                                                 |  0.00 0.00 0.00 0.00
+ |                     hmap_omnig |                                 F | *CUSTOM | 
+    INIT HMAP :: FRENET FRAME OF A CLOSED CURVE ...
+    ...DONE.
+ |                        PHIEDGE |                       0.31416E-01 | *CUSTOM | 
+ |                     iota_scale |                      -0.10000E+01 | *CUSTOM | 
+ |                      iota_type |                        polynomial | *CUSTOM | 
+ |                     iota_coefs |         Real array of size (   1) | *CUSTOM | -0.70
+ |                     pres_scale |                       0.15000E+04 | *CUSTOM | 
+ |                      pres_type |                        polynomial | *CUSTOM | 
+ |                     pres_coefs |         Real array of size (   1) | *CUSTOM |  0.00
+ |            getBoundaryFromFile |                                -1 | DEFAULT | 
+ |                       X1X2_deg |                                 5 | *CUSTOM | 
+ |                X1X2_continuity |                                 4 | DEFAULT | 
+ |                      X1_mn_max |      Integer array of size (   2) | *CUSTOM |     4   15
+ |                      X2_mn_max |      Integer array of size (   2) | *CUSTOM |     4   15
+ |                     X1_sin_cos |                             _cos_ | *CUSTOM | 
+ |                     X2_sin_cos |                             _sin_ | *CUSTOM | 
+ |                         LA_deg |                                 5 | *CUSTOM | 
+ |                  LA_continuity |                                 4 | DEFAULT | 
+ |                      LA_mn_max |      Integer array of size (   2) | *CUSTOM |     4   15
+ |                     LA_sin_cos |                             _sin_ | *CUSTOM | 
+ |                         mn_nyq |      Integer array of size (   2) | *CUSTOM |    17  137
+
+    fac_nyq =    2 hmap%n_max =   19  ==> interpolation points mn_nyq=(     17 ,    137 )
+
+ |                sgrid_grid_type |                                 0 | *CUSTOM | 
+ |                          degGP |                                 7 | *CUSTOM | 
+ |                   sgrid_nElems |                                 2 | *CUSTOM | 
+    INIT sGrid type nElems=      2 grid_type=   0 ...
+    ... DONE
+    INIT sBase type: degree=   5 gauss points per elem =   7 continuity=   4 ...
+    ... DONE
+    INIT fBase type: mn_max= (     4 ,     15 ), mn_nyq =     17 ,    137 )
+      nfp    =    7 exclude_mn_zero =  F ,  sin/cos : _cos_ ...
+    ... DONE
+ |       X1X2_BCtype_axis_mn_zero |                                 0 | DEFAULT | 
+ |        X1X2_BCtype_axis_m_zero |                                 0 | DEFAULT | 
+ |   X1X2_BCtype_axis_m_odd_first |                                 0 | DEFAULT | 
+ |         X1X2_BCtype_axis_m_odd |                                 0 | DEFAULT | 
+ |        X1X2_BCtype_axis_m_even |                                 0 | DEFAULT | 
+ |         LA_BCtype_axis_mn_zero |                                 0 | DEFAULT | 
+ |          LA_BCtype_axis_m_zero |                                 0 | DEFAULT | 
+ |     LA_BCtype_axis_m_odd_first |                                 0 | DEFAULT | 
+ |           LA_BCtype_axis_m_odd |                                 0 | DEFAULT | 
+ |          LA_BCtype_axis_m_even |                                 0 | DEFAULT | 
+ |              init_average_axis |                                 F | DEFAULT | 
+    ... read axis data for X1:
+ |                  X1_a_cos(0;0) |                       0.00000E+00 | *CUSTOM | 
+    ... read axis data for X2:
+    ... read edge boundary data for X1:
+ |                X1_b_cos(1;-15) |                       0.24999E-07 | *CUSTOM | 
+ |                X1_b_cos(1;-14) |                       0.65642E-07 | *CUSTOM | 
+ |                X1_b_cos(1;-13) |                       0.17562E-06 | *CUSTOM | 
+ |                X1_b_cos(1;-12) |                       0.45973E-06 | *CUSTOM | 
+ |                X1_b_cos(1;-11) |                       0.11818E-05 | *CUSTOM | 
+ |                X1_b_cos(1;-10) |                       0.30151E-05 | *CUSTOM | 
+ |                 X1_b_cos(1;-9) |                       0.77048E-05 | *CUSTOM | 
+ |                 X1_b_cos(1;-8) |                       0.19876E-04 | *CUSTOM | 
+ |                 X1_b_cos(1;-7) |                       0.52164E-04 | *CUSTOM | 
+ |                 X1_b_cos(1;-6) |                       0.14055E-03 | *CUSTOM | 
+ |                 X1_b_cos(1;-5) |                       0.39351E-03 | *CUSTOM | 
+ |                 X1_b_cos(1;-4) |                       0.11649E-02 | *CUSTOM | 
+ |                 X1_b_cos(1;-3) |                       0.37899E-02 | *CUSTOM | 
+ |                 X1_b_cos(1;-2) |                       0.13566E-01 | *CUSTOM | 
+ |                 X1_b_cos(1;-1) |                       0.99406E-01 | *CUSTOM | 
+ |                  X1_b_cos(1;0) |                      -0.38965E-01 | *CUSTOM | 
+ |                  X1_b_cos(1;1) |                       0.65660E-03 | *CUSTOM | 
+ |                  X1_b_cos(1;2) |                      -0.17791E-03 | *CUSTOM | 
+ |                  X1_b_cos(1;3) |                      -0.45567E-04 | *CUSTOM | 
+ |                  X1_b_cos(1;4) |                      -0.15164E-04 | *CUSTOM | 
+ |                  X1_b_cos(1;5) |                      -0.51060E-05 | *CUSTOM | 
+ |                  X1_b_cos(1;6) |                      -0.17701E-05 | *CUSTOM | 
+ |                  X1_b_cos(1;7) |                      -0.62034E-06 | *CUSTOM | 
+ |                  X1_b_cos(1;8) |                      -0.21382E-06 | *CUSTOM | 
+ |                  X1_b_cos(1;9) |                      -0.67624E-07 | *CUSTOM | 
+ |                 X1_b_cos(1;10) |                      -0.14882E-07 | *CUSTOM | 
+ |                 X1_b_cos(1;11) |                       0.38068E-08 | *CUSTOM | 
+ |                 X1_b_cos(1;12) |                       0.99227E-08 | *CUSTOM | 
+ |                 X1_b_cos(1;13) |                       0.10928E-07 | *CUSTOM | 
+ |                 X1_b_cos(1;14) |                       0.90407E-08 | *CUSTOM | 
+ |                 X1_b_cos(1;15) |                       0.48085E-08 | *CUSTOM | 
+ |                X1_b_cos(2;-15) |                       0.32385E-05 | *CUSTOM | 
+ |                X1_b_cos(2;-14) |                       0.28629E-05 | *CUSTOM | 
+ |                X1_b_cos(2;-13) |                       0.24433E-05 | *CUSTOM | 
+ |                X1_b_cos(2;-12) |                       0.19089E-05 | *CUSTOM | 
+ |                X1_b_cos(2;-11) |                       0.97305E-06 | *CUSTOM | 
+ |                X1_b_cos(2;-10) |                      -0.11883E-05 | *CUSTOM | 
+ |                 X1_b_cos(2;-9) |                      -0.67886E-05 | *CUSTOM | 
+ |                 X1_b_cos(2;-8) |                      -0.21651E-04 | *CUSTOM | 
+ |                 X1_b_cos(2;-7) |                      -0.60766E-04 | *CUSTOM | 
+ |                 X1_b_cos(2;-6) |                      -0.16167E-03 | *CUSTOM | 
+ |                 X1_b_cos(2;-5) |                      -0.41406E-03 | *CUSTOM | 
+ |                 X1_b_cos(2;-4) |                      -0.10146E-02 | *CUSTOM | 
+ |                 X1_b_cos(2;-3) |                      -0.22660E-02 | *CUSTOM | 
+ |                 X1_b_cos(2;-2) |                      -0.40870E-02 | *CUSTOM | 
+ |                 X1_b_cos(2;-1) |                       0.34328E-02 | *CUSTOM | 
+ |                  X1_b_cos(2;0) |                      -0.45685E-03 | *CUSTOM | 
+ |                  X1_b_cos(2;1) |                      -0.89444E-05 | *CUSTOM | 
+ |                  X1_b_cos(2;2) |                       0.36131E-05 | *CUSTOM | 
+ |                  X1_b_cos(2;3) |                       0.27993E-05 | *CUSTOM | 
+ |                  X1_b_cos(2;4) |                       0.53240E-06 | *CUSTOM | 
+ |                  X1_b_cos(2;5) |                      -0.61007E-06 | *CUSTOM | 
+ |                  X1_b_cos(2;6) |                      -0.12341E-05 | *CUSTOM | 
+ |                  X1_b_cos(2;7) |                      -0.16166E-05 | *CUSTOM | 
+ |                  X1_b_cos(2;8) |                      -0.19039E-05 | *CUSTOM | 
+ |                  X1_b_cos(2;9) |                      -0.21466E-05 | *CUSTOM | 
+ |                 X1_b_cos(2;10) |                      -0.23135E-05 | *CUSTOM | 
+ |                 X1_b_cos(2;11) |                      -0.23184E-05 | *CUSTOM | 
+ |                 X1_b_cos(2;12) |                      -0.20581E-05 | *CUSTOM | 
+ |                 X1_b_cos(2;13) |                      -0.14482E-05 | *CUSTOM | 
+ |                 X1_b_cos(2;14) |                      -0.50147E-06 | *CUSTOM | 
+ |                 X1_b_cos(2;15) |                       0.57054E-06 | *CUSTOM | 
+    ... read edge boundary data for X2:
+ |                X2_b_sin(1;-15) |                      -0.50217E-06 | *CUSTOM | 
+ |                X2_b_sin(1;-14) |                      -0.51915E-06 | *CUSTOM | 
+ |                X2_b_sin(1;-13) |                      -0.42619E-06 | *CUSTOM | 
+ |                X2_b_sin(1;-12) |                      -0.85594E-07 | *CUSTOM | 
+ |                X2_b_sin(1;-11) |                       0.86947E-06 | *CUSTOM | 
+ |                X2_b_sin(1;-10) |                       0.33998E-05 | *CUSTOM | 
+ |                 X2_b_sin(1;-9) |                       0.10018E-04 | *CUSTOM | 
+ |                 X2_b_sin(1;-8) |                       0.27348E-04 | *CUSTOM | 
+ |                 X2_b_sin(1;-7) |                       0.73146E-04 | *CUSTOM | 
+ |                 X2_b_sin(1;-6) |                       0.19617E-03 | *CUSTOM | 
+ |                 X2_b_sin(1;-5) |                       0.53535E-03 | *CUSTOM | 
+ |                 X2_b_sin(1;-4) |                       0.15104E-02 | *CUSTOM | 
+ |                 X2_b_sin(1;-3) |                       0.45618E-02 | *CUSTOM | 
+ |                 X2_b_sin(1;-2) |                       0.14926E-01 | *CUSTOM | 
+ |                 X2_b_sin(1;-1) |                       0.10140E+00 | *CUSTOM | 
+ |                  X2_b_sin(1;0) |                       0.76642E-02 | *CUSTOM | 
+ |                  X2_b_sin(1;1) |                      -0.49641E-02 | *CUSTOM | 
+ |                  X2_b_sin(1;2) |                      -0.66091E-03 | *CUSTOM | 
+ |                  X2_b_sin(1;3) |                      -0.18740E-03 | *CUSTOM | 
+ |                  X2_b_sin(1;4) |                      -0.57732E-04 | *CUSTOM | 
+ |                  X2_b_sin(1;5) |                      -0.19001E-04 | *CUSTOM | 
+ |                  X2_b_sin(1;6) |                      -0.61962E-05 | *CUSTOM | 
+ |                  X2_b_sin(1;7) |                      -0.17560E-05 | *CUSTOM | 
+ |                  X2_b_sin(1;8) |                      -0.18937E-06 | *CUSTOM | 
+ |                  X2_b_sin(1;9) |                       0.34889E-06 | *CUSTOM | 
+ |                 X2_b_sin(1;10) |                       0.50630E-06 | *CUSTOM | 
+ |                 X2_b_sin(1;11) |                       0.51330E-06 | *CUSTOM | 
+ |                 X2_b_sin(1;12) |                       0.45153E-06 | *CUSTOM | 
+ |                 X2_b_sin(1;13) |                       0.35158E-06 | *CUSTOM | 
+ |                 X2_b_sin(1;14) |                       0.23033E-06 | *CUSTOM | 
+ |                 X2_b_sin(1;15) |                       0.10620E-06 | *CUSTOM | 
+ |                X2_b_sin(2;-15) |                      -0.34470E-05 | *CUSTOM | 
+ |                X2_b_sin(2;-14) |                      -0.31461E-05 | *CUSTOM | 
+ |                X2_b_sin(2;-13) |                      -0.28840E-05 | *CUSTOM | 
+ |                X2_b_sin(2;-12) |                      -0.27475E-05 | *CUSTOM | 
+ |                X2_b_sin(2;-11) |                      -0.28070E-05 | *CUSTOM | 
+ |                X2_b_sin(2;-10) |                      -0.30811E-05 | *CUSTOM | 
+ |                 X2_b_sin(2;-9) |                      -0.33708E-05 | *CUSTOM | 
+ |                 X2_b_sin(2;-8) |                      -0.27043E-05 | *CUSTOM | 
+ |                 X2_b_sin(2;-7) |                       0.21784E-05 | *CUSTOM | 
+ |                 X2_b_sin(2;-6) |                       0.20343E-04 | *CUSTOM | 
+ |                 X2_b_sin(2;-5) |                       0.72247E-04 | *CUSTOM | 
+ |                 X2_b_sin(2;-4) |                       0.18666E-03 | *CUSTOM | 
+ |                 X2_b_sin(2;-3) |                       0.28475E-03 | *CUSTOM | 
+ |                 X2_b_sin(2;-2) |                      -0.54124E-03 | *CUSTOM | 
+ |                 X2_b_sin(2;-1) |                       0.40581E-03 | *CUSTOM | 
+ |                  X2_b_sin(2;0) |                      -0.78837E-04 | *CUSTOM | 
+ |                  X2_b_sin(2;1) |                      -0.62183E-04 | *CUSTOM | 
+ |                  X2_b_sin(2;2) |                      -0.10329E-04 | *CUSTOM | 
+ |                  X2_b_sin(2;3) |                      -0.21933E-05 | *CUSTOM | 
+ |                  X2_b_sin(2;4) |                       0.32534E-06 | *CUSTOM | 
+ |                  X2_b_sin(2;5) |                       0.11587E-05 | *CUSTOM | 
+ |                  X2_b_sin(2;6) |                       0.15536E-05 | *CUSTOM | 
+ |                  X2_b_sin(2;7) |                       0.18291E-05 | *CUSTOM | 
+ |                  X2_b_sin(2;8) |                       0.20841E-05 | *CUSTOM | 
+ |                  X2_b_sin(2;9) |                       0.23344E-05 | *CUSTOM | 
+ |                 X2_b_sin(2;10) |                       0.25296E-05 | *CUSTOM | 
+ |                 X2_b_sin(2;11) |                       0.25722E-05 | *CUSTOM | 
+ |                 X2_b_sin(2;12) |                       0.23489E-05 | *CUSTOM | 
+ |                 X2_b_sin(2;13) |                       0.17631E-05 | *CUSTOM | 
+ |                 X2_b_sin(2;14) |                       0.81224E-06 | *CUSTOM | 
+ |                 X2_b_sin(2;15) |                      -0.30961E-06 | *CUSTOM | 
+ |               boundary_perturb |                                 F | DEFAULT | 
+ |          boundary_perturb_type |                            legacy | DEFAULT | 
+ |         boundary_perturb_depth |                       0.60000E+00 | DEFAULT | 
+INIT MHD3D_EVALFUNC...
+... DONE
+====================================================================================================================================
+...DONE
+====================================================================================================================================
+------------------------------------------------------------------------------------------------------------------------------------
+ THE FOLLOWING INI-FILE PARAMETERS WERE IGNORED:
+ |- nfp=7
+ |- which_visu=0
+ |- np_1d=5
+ |- np_visu_bc=10,21
+ |- visu_bc_min=0.001,0.001
+ |- visu_bc_max=1.,1.
+ |- np_visu_planes=2,3,4
+ |- np_visu_3d=2,3,4
+ |- visu_3d_min=0.,0.,0.
+ |- visu_3d_max=1.,1.,0.0714
+ |- sflout_radialpos=0.01,0.5,1.0
+ |- sflout_mn_max=10,10
+ |- sflout_mn_pts=8,12
+------------------------------------------------------------------------------------------------------------------------------------
+    INITIALIZE SOLUTION...
+                           ...
+    ... initialize lambda =0 ...
+   WRITE SOLUTION VARIABLE TO FILE    "GVEC_Frenet_QH_NFP7_UNTWISTED_State_0000_00000000.dat" ... ......DONE.
+        |Force|=  0.1621E-01 0.5332E-02 0.2931E+00
+    ...DONE
+====================================================================================================================================
+ INITIALIZATION FINISHED! [    0.08 sec ]
+====================================================================================================================================
+%%%%%  START ITERATION, dt=  0.4000E+00  %%%%%%%%%%%%%%%%%
+%% Sys date : 2026-12-28 15:21:30
+%% dU = |Force|=  0.16214709753349E-01 0.53321953844271E-02 0.29311480899871E+00
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+               5...deltaW=0.16E-04> 0.1E-09*W_MHD3D_0, skip step and decrease stepsize to dt= 0.3600E+00
+               5...deltaW=0.71E-05> 0.1E-09*W_MHD3D_0, skip step and decrease stepsize to dt= 0.3240E+00
+               5...deltaW=0.43E-06> 0.1E-09*W_MHD3D_0, skip step and decrease stepsize to dt= 0.2916E+00
+               8...deltaW=0.83E-06> 0.1E-09*W_MHD3D_0, skip step and decrease stepsize to dt= 0.2624E+00
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Sys date : 2026-12-28 15:21:30
+%% #ITERATIONS=       20, #skippedIter (Jac/dW)=        0       0
+%% t_pseudo=  0.6024E+01, min/max dt=  0.2624E+00 0.2624E+00
+%% W_MHD3D=  0.22259985987586E+00, min/max/sum deltaW=  -0.4491E-05 -0.6533E-06 -0.2089E-04
+%% dU = |Force|=  0.30722630222039E-03 0.12248704771046E-03 0.63118310354696E-02
+%% axis position (X1,X2,zeta=0     ):   0.13572382613875E-02  0.00000000000000E+00
+%% axis position (X1,X2,zeta=pi/nfp):   0.27617805716300E-02  0.76286088329924E-19
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Sys date : 2026-12-28 15:21:30
+%% #ITERATIONS=       40, #skippedIter (Jac/dW)=        0       0
+%% t_pseudo=  0.1127E+02, min/max dt=  0.2624E+00 0.2624E+00
+%% W_MHD3D=  0.22259248962974E+00, min/max/sum deltaW=  -0.5951E-06 -0.2309E-06 -0.7370E-05
+%% dU = |Force|=  0.17532746924833E-03 0.54682704642958E-04 0.32959863028255E-02
+%% axis position (X1,X2,zeta=0     ):   0.36440846142622E-03  0.00000000000000E+00
+%% axis position (X1,X2,zeta=pi/nfp):   0.25685612794090E-02  0.90825763823914E-19
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Sys date : 2026-12-28 15:21:30
+%% #ITERATIONS=       60, #skippedIter (Jac/dW)=        0       0
+%% t_pseudo=  0.1652E+02, min/max dt=  0.2624E+00 0.2624E+00
+%% W_MHD3D=  0.22258930274187E+00, min/max/sum deltaW=  -0.2219E-06 -0.1113E-06 -0.3187E-05
+%% dU = |Force|=  0.12526564560718E-03 0.33742626297010E-04 0.22207224119790E-02
+%% axis position (X1,X2,zeta=0     ):  -0.29391125434409E-03  0.00000000000000E+00
+%% axis position (X1,X2,zeta=pi/nfp):   0.23707525875865E-02  0.98400909918529E-19
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Sys date : 2026-12-28 15:21:31
+%% #ITERATIONS=       80, #skippedIter (Jac/dW)=        0       0
+%% t_pseudo=  0.2177E+02, min/max dt=  0.2624E+00 0.2624E+00
+%% W_MHD3D=  0.22258769764943E+00, min/max/sum deltaW=  -0.1076E-06 -0.5836E-07 -0.1605E-05
+%% dU = |Force|=  0.93562443994921E-04 0.24953501055845E-04 0.15544959586759E-02
+%% axis position (X1,X2,zeta=0     ):  -0.76621750970706E-03  0.00000000000000E+00
+%% axis position (X1,X2,zeta=pi/nfp):   0.22008043042739E-02  0.10240079428311E-18
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Sys date : 2026-12-28 15:21:31
+%% #ITERATIONS=      100, #skippedIter (Jac/dW)=        0       0
+%% t_pseudo=  0.2702E+02, min/max dt=  0.2624E+00 0.2624E+00
+%% W_MHD3D=  0.22258683273960E+00, min/max/sum deltaW=  -0.5659E-07 -0.3233E-07 -0.8649E-06
+%% dU = |Force|=  0.71841673200745E-04 0.19745525749257E-04 0.11158042555951E-02
+%% axis position (X1,X2,zeta=0     ):  -0.11212942903956E-02  0.00000000000000E+00
+%% axis position (X1,X2,zeta=pi/nfp):   0.20622797240598E-02  0.10447974255712E-18
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+##########################  OUTPUT ##################################
+   WRITE SOLUTION VARIABLE TO FILE    "GVEC_Frenet_QH_NFP7_UNTWISTED_State_0000_00000100.dat" ... ......DONE.
+#####################################################################
+maximum iteration count exceeded
+... DONE.
+====================================================================================================================================
+ FUNCTIONAL MINIMISATION FINISHED! [    0.75 sec ], corresponding to [    7.47 msec/iteration ]
+====================================================================================================================================
+%%% Sys date : 2026-12-28 15:21:31
+====================================================================================================================================
+ GVEC SUCESSFULLY FINISHED! [    0.83 sec ]
+====================================================================================================================================

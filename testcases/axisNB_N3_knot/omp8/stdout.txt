@@ -1,0 +1,255 @@
+====================================================================================================================================
+%%% Sys date : 2026-12-28 15:21:26
+====================================================================================================================================
+*    - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   *
+*   - - - - - - - - - - - - GGGGGGGGGGGGGGG - VVVVVVVV  - - - -  VVVVVVVV - EEEEEEEEEEEEEEEEEEEEEE  - - - - CCCCCCCCCCCCCCC - -    *
+*    - - - - - - - - - - GGGG::::::::::::G - V::::::V  - - - -  V::::::V - E::::::::::::::::::::E  - - - CCCC::::::::::::C - - -   *
+*   - - - - - - - - - GGG:::::::::::::::G - V::::::V  - - - -  V::::::V - E::::::::::::::::::::E  - - CCC:::::::::::::::C - - -    *
+*    - - - - - - -  GG:::::GGGGGGGG::::G - V::::::V  - - - -  V::::::V - EEE:::::EEEEEEEEE::::E  -  CC:::::CCCCCCCC::::C - - - -   *
+*   - - - - - - - GG:::::GG  - - GGGGGG -  V:::::V  - - - -  V:::::V  - - E:::::E - - - EEEEEE  - CC:::::CC - -  CCCCCC - - - -    *
+*    - - - - - - G:::::GG  - - - - - - - - V:::::V - - - - V:::::V - - - E:::::E - - - - - - - - C:::::CC  - - - - - - - - - - -   *
+*   - - - - - - G:::::G - - - - - - - - -  V:::::V  - -  V:::::V  - - - E:::::EEEEEEEEEEE - - - C:::::C - - - - - - - - - - - -    *
+*    - - - - - G:::::G -  GGGGGGGGGG - - - V:::::V - - V:::::V - - - - E:::::::::::::::E - - - C:::::C - - - - - - - - - - - - -   *
+*   - - - - - G:::::G -  G::::::::G - - -  V:::::V   V:::::V  - - - - E:::::::::::::::E - - - C:::::C - - - - - - - - - - - - -    *
+*    - - - - G:::::G -  GGGGG::::G - - - - V:::::V V:::::V - - - - - E:::::EEEEEEEEEEE - - - C:::::C - - - - - - - - - - - - - -   *
+*   - - - - G:::::G - - -  G::::G - - - -  V:::::V:::::V  - - - - - E:::::E - - - - - - - - C:::::C - - - - - - - - - - - - - -    *
+*    - - -  G:::::G  - -  G::::G - - - - - V:::::::::V - - - - - - E:::::E - - - EEEEEE  -  C:::::C  - -  CCCCCC - - - - - - - -   *
+*   - - - - G::::::GGGGGGG::::G - - - - -  V:::::::V  - - - - - EEE:::::EEEEEEEEE::::E  - - C::::::CCCCCCC::::C - - - - - - - -    *
+*    - - - - G:::::::::::::::G - - - - - - V:::::V - - - - - - E::::::::::::::::::::E  - - - C:::::::::::::::C - - - - - - - - -   *
+*   - - - - - GG::::GGGG::::G - - - - - -  V:::V  - - - - - - E::::::::::::::::::::E  - - - - CC::::::::::::C - - - - - - - - -    *
+*    - - - - -  GGGG  GGGGGG - - - - - - - VVV - - - - - - - EEEEEEEEEEEEEEEEEEEEEE  - - - - -  CCCCCCCCCCCC - - - - - - - - - -   *
+*   - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -    *
+====================================================================================================================================
+   Number of OpenMP threads :      8
+====================================================================================================================================
+GIT_BRANCH: 'HEAD' ,GIT_HASH: 'a29d55d48776a135a1987cfb2026d001e3005957'
+ THIS IS AN OUTPUT OF THE GVEC OPTIONS USED IN CMAKE:
+   CMAKE-OPTION :                CMAKE_HOSTNAME  :                                         
+   CMAKE-OPTION :              CMAKE_BUILD_TYPE  :                                  Release
+   CMAKE-OPTION :        CMAKE_Fortran_COMPILER  :                        /usr/bin/gfortran
+   CMAKE-OPTION :              CMAKE_C_COMPILER  :                              /usr/bin/cc
+   CMAKE-OPTION :            CMAKE_CXX_COMPILER  :                             /usr/bin/c++
+   CMAKE-OPTION :                  COMPILE_GVEC  :                                       On
+   CMAKE-OPTION :    COMPILE_GVEC_AS_STATIC_LIB  :                                       On
+   CMAKE-OPTION :      COMPILE_GVEC_TO_CASTOR3D  :                                      OFF
+   CMAKE-OPTION :          COMPILE_GVEC_TO_GENE  :                                      OFF
+   CMAKE-OPTION :          COMPILE_GVEC_TO_HOPR  :                                      OFF
+   CMAKE-OPTION :         COMPILE_GVEC_TO_JOREK  :                                      OFF
+   CMAKE-OPTION :                COMPILE_PYGVEC  :                                      OFF
+   CMAKE-OPTION :            COMPILE_SRC_PYGVEC  :                                       ON
+   CMAKE-OPTION :  GVEC_ADD_COMPILE_FLAGS_MACHIN :                            -march=native
+   CMAKE-OPTION :               GVEC_BINARY_DIR  :         ~/gvec_v151/build_omp
+   CMAKE-OPTION :                 GVEC_FIX_HMAP  :                                      off
+   CMAKE-OPTION :             GVEC_IS_TOP_LEVEL  :                                       ON
+   CMAKE-OPTION :               GVEC_SOURCE_DIR  :                   ~/gvec_v151
+   CMAKE-OPTION :           LINK_GVEC_TO_NETCDF  :                                       On
+   CMAKE-OPTION :                  USE_FTIMINGS  :                                      OFF
+   CMAKE-OPTION :                       USE_MPI  :                                      OFF
+   CMAKE-OPTION :                    USE_OPENMP  :                                       ON
+   CMAKE-OPTION :                    USE_VISU_J  :                                      off
+====================================================================================================================================
+ | Reading from file "parameter.ini":
+ |                        testdbg |                                 F | DEFAULT | 
+ |                      testlevel |                                -1 | DEFAULT | 
+INIT OUTPUT ...
+ |                    ProjectName |               GVEC_axisNB_N3_knot | *CUSTOM | 
+... DONE
+====================================================================================================================================
+INIT ANALYZE ...
+ |                         visu1D |                                -1 | DEFAULT | 
+ |                         visu2D |                                -1 | DEFAULT | 
+ |                         visu3D |                                -1 | DEFAULT | 
+ |                    outfileType |                                12 | *CUSTOM | 
+ |                       visu_min |         Real array of size (   3) | DEFAULT |  0.00 0.00 0.00
+ |                       visu_max |         Real array of size (   3) | DEFAULT |  1.00 1.00 1.00
+ |                         SFLout |                                -1 | DEFAULT | 
+... DONE
+====================================================================================================================================
+INIT MHD3D ...
+ |           whichInitEquilibrium |                                 0 | *CUSTOM | 
+ |                  MinimizerType |                                 0 | *CUSTOM | 
+ |                    PrecondType |                                 1 | *CUSTOM | 
+ |                     dW_allowed |                       0.10000E-09 | DEFAULT | 
+ |                        maxIter |                                40 | *CUSTOM | 
+ |                     outputIter |                                20 | *CUSTOM | 
+ |                        logIter |                                10 | *CUSTOM | 
+ |                     nLogScreen |                                 1 | DEFAULT | 
+ |                   minimize_tol |                       0.10000E-09 | *CUSTOM | 
+ |                       start_dt |                       0.40000E+00 | *CUSTOM | 
+ |                doCheckDistance |                                 F | DEFAULT | 
+ |                    doCheckAxis |                                 T | DEFAULT | 
+ |                        fac_nyq |                                -1 | *CUSTOM | 
+ |                        init_LA |                                 F | *CUSTOM | 
+ |                     which_hmap |                                21 | *CUSTOM | 
+    INIT HMAP :: axisNB FRAME OF A CLOSED CURVE. GET PARAMETERS:
+ |                    hmap_ncfile |                N3.Knot-v3.1-lo.nc | *CUSTOM | 
+ |                     hmap_nvisu |                                -1 | *CUSTOM | 
+INIT HMAP :: axisNB FRAME OF A CLOSED CURVE ...
+    READ AXIS FILE "N3.Knot-v3.1-lo.nc" in NETCDF format ...
+      read netCDF scalar                          "NFP" ::        3
+      read netCDF scalar                   "axis/nzeta" ::       41
+      read netCDF array                 "axis/zeta(:)", shape: [  41]
+      read netCDF array                 "axis/xyz(::)", shape: [   3 123]
+      read netCDF array                "axis/Nxyz(::)", shape: [   3 123]
+      read netCDF array                "axis/Bxyz(::)", shape: [   3 123]
+    ...DONE.
+    INFO: sign of the rotation from zeta=0 to zeta=2pi/nfp is:  1
+    INIT fBase type: mn_max= (     0 ,     20 ), mn_nyq =      1 ,     41 )
+      nfp    =    3 exclude_mn_zero =  F ,  sin/cos : _sincos_ ...
+    ... DONE
+...DONE
+ |                        PHIEDGE |                       0.31416E-01 | *CUSTOM | 
+ |                     iota_scale |                      -0.10000E+01 | *CUSTOM | 
+ |                      iota_type |                        polynomial | *CUSTOM | 
+ |                     iota_coefs |         Real array of size (   1) | *CUSTOM | -0.70
+ |                     pres_scale |                       0.15000E+04 | *CUSTOM | 
+ |                      pres_type |                        polynomial | *CUSTOM | 
+ |                     pres_coefs |         Real array of size (   1) | *CUSTOM |  0.00
+ |            getBoundaryFromFile |                                 1 | *CUSTOM | 
+ |              boundary_filename |                N3.Knot-v3.1-lo.nc | *CUSTOM | 
+ |             scale_minor_radius |                       0.10000E+01 | *CUSTOM | 
+   READ BOUNDARY FROM NETCDF FILE "N3.Knot-v3.1-lo.nc" ...
+      read netCDF scalar                          "NFP" ::        3
+      read netCDF scalar               "boundary/lasym" ::        0
+      read netCDF scalar              "boundary/ntheta" ::        3
+      read netCDF scalar               "boundary/nzeta" ::       21
+      read netCDF scalar               "boundary/m_max" ::        1
+      read netCDF scalar               "boundary/n_max" ::       10
+      " boundary (m_max,n_max)" is set to:    1  10
+      read netCDF array            "boundary/theta(:)", shape: [   3]
+      read netCDF array             "boundary/zeta(:)", shape: [  21]
+      read netCDF array               "boundary/X(::)", shape: [   3  21]
+      read netCDF array               "boundary/Y(::)", shape: [   3  21]
+ |                       X1X2_deg |                                 4 | *CUSTOM | 
+ |                X1X2_continuity |                                 3 | DEFAULT | 
+ |                      X1_mn_max |      Integer array of size (   2) | *CUSTOM |     3    6
+ |                      X2_mn_max |      Integer array of size (   2) | *CUSTOM |     3    6
+ |                     X1_sin_cos |                             _cos_ | *CUSTOM | 
+ |                     X2_sin_cos |                             _sin_ | *CUSTOM | 
+ |                         LA_deg |                                 4 | *CUSTOM | 
+ |                  LA_continuity |                                 3 | DEFAULT | 
+ |                      LA_mn_max |      Integer array of size (   2) | *CUSTOM |     3    6
+ |                     LA_sin_cos |                             _sin_ | *CUSTOM | 
+ |                         mn_nyq |      Integer array of size (   2) | *CUSTOM |    13   81
+
+    fac_nyq =    2 hmap%n_max =   20  ==> interpolation points mn_nyq=(     13 ,     81 )
+
+ |                sgrid_grid_type |                                 0 | *CUSTOM | 
+ |                          degGP |                                 7 | *CUSTOM | 
+ |                   sgrid_nElems |                                 3 | *CUSTOM | 
+    INIT sGrid type nElems=      3 grid_type=   0 ...
+    ... DONE
+    INIT sBase type: degree=   4 gauss points per elem =   7 continuity=   3 ...
+    ... DONE
+ |       X1X2_BCtype_axis_mn_zero |                                 0 | DEFAULT | 
+ |        X1X2_BCtype_axis_m_zero |                                 0 | DEFAULT | 
+ |   X1X2_BCtype_axis_m_odd_first |                                 0 | DEFAULT | 
+ |         X1X2_BCtype_axis_m_odd |                                 0 | DEFAULT | 
+ |        X1X2_BCtype_axis_m_even |                                 0 | DEFAULT | 
+ |         LA_BCtype_axis_mn_zero |                                 0 | DEFAULT | 
+ |          LA_BCtype_axis_m_zero |                                 0 | DEFAULT | 
+ |     LA_BCtype_axis_m_odd_first |                                 0 | DEFAULT | 
+ |           LA_BCtype_axis_m_odd |                                 0 | DEFAULT | 
+ |          LA_BCtype_axis_m_even |                                 0 | DEFAULT | 
+ |              init_average_axis |                                 F | DEFAULT | 
+    ... read axis data for X1:
+ |                  X1_a_cos(0;0) |                       0.00000E+00 | *CUSTOM | 
+    ... read axis data for X2:
+  CONVERT BOUNDARY FROM POINTS TO MODES:
+       from X,Y(ntheta=    3, nzeta=   21), lasym=symmetric
+       => X1 _cos_   , (m_max,n_max)= (   1  10)=>(   3   6) , X2 _sin_   , (m_max,n_max)= (   1  10)=>(   3   6)
+       => APPROXIMATION ERROR COMPARED TO INPUT POINTS:
+           max(|X1_fourier-X_input|)=  0.920E-04
+           max(|X2_fourier-Y_input|)  0.153E-03
+  ... CONVERT BOUNDARY DONE.
+ |               boundary_perturb |                                 F | DEFAULT | 
+ |          boundary_perturb_type |                            legacy | DEFAULT | 
+ |         boundary_perturb_depth |                       0.60000E+00 | DEFAULT | 
+INIT MHD3D_EVALFUNC...
+... DONE
+====================================================================================================================================
+...DONE
+====================================================================================================================================
+------------------------------------------------------------------------------------------------------------------------------------
+ THE FOLLOWING INI-FILE PARAMETERS WERE IGNORED:
+ |- nfp=3
+ |- which_visu=0
+ |- np_1d=5
+ |- np_visu_bc=10,21
+ |- visu_bc_min=0.001,0.001
+ |- visu_bc_max=1.,1.
+ |- np_visu_planes=2,3,4
+ |- np_visu_3d=2,3,4
+ |- visu_3d_min=0.,0.,0.
+ |- visu_3d_max=1.,1.,0.333333
+ |- sflout_radialpos=0.01,0.5,1.0
+ |- sflout_mn_max=10,10
+ |- sflout_mn_pts=8,12
+------------------------------------------------------------------------------------------------------------------------------------
+    INITIALIZE SOLUTION...
+                           ...
+    ... initialize lambda =0 ...
+   WRITE SOLUTION VARIABLE TO FILE    "GVEC_axisNB_N3_knot_State_0000_00000000.dat" ... ......DONE.
+        |Force|=  0.2975E-02 0.3069E-02 0.7655E+00
+    ...DONE
+====================================================================================================================================
+ INITIALIZATION FINISHED! [    0.08 sec ]
+====================================================================================================================================
+%%%%%  START ITERATION, dt=  0.4000E+00  %%%%%%%%%%%%%%%%%
+%% Sys date : 2026-12-28 15:21:26
+%% dU = |Force|=  0.29752781545519E-02 0.30685265890974E-02 0.76552345654309E+00
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+               6...deltaW=0.93E-06> 0.1E-09*W_MHD3D_0, skip step and decrease stepsize to dt= 0.3600E+00
+               7...deltaW=0.57E-06> 0.1E-09*W_MHD3D_0, skip step and decrease stepsize to dt= 0.3240E+00
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Sys date : 2026-12-28 15:21:26
+%% #ITERATIONS=       10, #skippedIter (Jac/dW)=        0       0
+%% t_pseudo=  0.3732E+01, min/max dt=  0.3240E+00 0.3240E+00
+%% W_MHD3D=  0.31153674709421E+00, min/max/sum deltaW=  -0.2905E-05 -0.9740E-06 -0.5452E-05
+%% dU = |Force|=  0.44299367963441E-03 0.19527410300972E-03 0.26662943307339E-01
+%% axis position (X1,X2,zeta=0     ):  -0.51296966869388E-04  0.00000000000000E+00
+%% axis position (X1,X2,zeta=pi/nfp):  -0.29655471804986E-04 -0.21639526867405E-19
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+              12...deltaW=0.56E-06> 0.1E-09*W_MHD3D_0, skip step and decrease stepsize to dt= 0.2916E+00
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Sys date : 2026-12-28 15:21:26
+%% #ITERATIONS=       20, #skippedIter (Jac/dW)=        0       0
+%% t_pseudo=  0.6713E+01, min/max dt=  0.2916E+00 0.2916E+00
+%% W_MHD3D=  0.31152400606478E+00, min/max/sum deltaW=  -0.3124E-05 -0.6872E-06 -0.1247E-04
+%% dU = |Force|=  0.17547296375632E-03 0.65666995982507E-04 0.72633071949509E-02
+%% axis position (X1,X2,zeta=0     ):  -0.59977555055652E-04  0.00000000000000E+00
+%% axis position (X1,X2,zeta=pi/nfp):  -0.36427617690846E-04 -0.23522443882790E-19
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+##########################  OUTPUT ##################################
+   WRITE SOLUTION VARIABLE TO FILE    "GVEC_axisNB_N3_knot_State_0000_00000020.dat" ... ......DONE.
+#####################################################################
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Sys date : 2026-12-28 15:21:26
+%% #ITERATIONS=       30, #skippedIter (Jac/dW)=        0       0
+%% t_pseudo=  0.9629E+01, min/max dt=  0.2916E+00 0.2916E+00
+%% W_MHD3D=  0.31152011189651E+00, min/max/sum deltaW=  -0.5832E-06 -0.2719E-06 -0.3894E-05
+%% dU = |Force|=  0.71901378024269E-04 0.44010429283228E-04 0.27162939877394E-02
+%% axis position (X1,X2,zeta=0     ):  -0.64840199494156E-04  0.00000000000000E+00
+%% axis position (X1,X2,zeta=pi/nfp):  -0.35746024411234E-04 -0.30086373568335E-19
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Sys date : 2026-12-28 15:21:26
+%% #ITERATIONS=       40, #skippedIter (Jac/dW)=        0       0
+%% t_pseudo=  0.1254E+02, min/max dt=  0.2916E+00 0.2916E+00
+%% W_MHD3D=  0.31151792724043E+00, min/max/sum deltaW=  -0.2585E-06 -0.1867E-06 -0.2185E-05
+%% dU = |Force|=  0.54207741339354E-04 0.38450462923628E-04 0.19770907627465E-02
+%% axis position (X1,X2,zeta=0     ):  -0.80722912785916E-04  0.00000000000000E+00
+%% axis position (X1,X2,zeta=pi/nfp):  -0.30598419095221E-04 -0.41411504324683E-19
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+##########################  OUTPUT ##################################
+   WRITE SOLUTION VARIABLE TO FILE    "GVEC_axisNB_N3_knot_State_0000_00000040.dat" ... ......DONE.
+#####################################################################
+maximum iteration count exceeded
+... DONE.
+====================================================================================================================================
+ FUNCTIONAL MINIMISATION FINISHED! [    0.15 sec ], corresponding to [    3.82 msec/iteration ]
+====================================================================================================================================
+%%% Sys date : 2026-12-28 15:21:26
+====================================================================================================================================
+ GVEC SUCESSFULLY FINISHED! [    0.23 sec ]
+====================================================================================================================================

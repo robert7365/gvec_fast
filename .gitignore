@@ -1,0 +1,17 @@
+# build trees
+build/
+build_*/
+cmake-build-*/
+# outputs of package installs
+package/lib/
+package/bin/
+# Python
+__pycache__/
+*.pyc
+.venv*/
+# editors and OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
