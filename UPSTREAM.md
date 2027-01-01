@@ -25,3 +25,14 @@ GVEC_SRC_GIT=~/gvec_src GVEC_UPSTREAM=~/gvec_v151 bash tools/build_v151.sh
 tests. `tools/make_example_refs.sh` regenerates `testcases/` from the examples of that worktree, and
 `tools/build_dbg.sh` builds the instrumented copy that writes the internal arrays used in the port
 (`docs/design/dump_layer.md`).
+
+Tools for finding where a result differs from Fortran (all take their paths from `tests/env.sh`):
+
+| Tool | Use |
+|---|---|
+| `tools/compare_examples.sh [case...]` | run GVEC examples with Fortran and C, compare states and logs |
+| `tools/dump_compare.sh <case> <iterations>` | run both with array dumps, compare every array |
+| `tools/dump_first_diff.sh <case> <iterations>` | first dump iteration and arrays that differ |
+| `tools/dump_where.sh <case> <array.itNNNNNN.bin>` | which elements of an array differ, and by how many ulp |
+| `tools/asm_routine.sh <object> <routine> <file>` | disassembly of a routine of the Fortran build (to read which products gfortran fuses) |
+| `tools/compare_pygvec_run.sh <example>` | `gvec.run` on the Fortran and the C backend, compare the results |

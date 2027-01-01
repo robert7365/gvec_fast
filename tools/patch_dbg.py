@@ -108,6 +108,19 @@ p.before("  IF(PRESENT(noBC))THEN\n    IF(noBC)THEN\n      __PERFOFF('EvalForce'
          "    CALL dump_arr('force_LA',F_MHD3D%LA,'EvalForce')\n"
          "  END IF !DBG\n")
 
+# (d2) EvalForce intermediates of the X1 part: grid arrays before the Fourier projection, and after it (before the radial one)
+p.after("  __PERFOFF('loop_prepare')\n",
+        "  IF(dump_on())THEN !DBG\n" + dumps("    ", [("f_dW", "dW"), ("f_btt", "btt_sJ"), ("f_btz", "btz_sJ"), ("f_bzz", "bzz_sJ")],
+                                            "EvalForce") + "  END IF !DBG\n")
+p.before("  __PERFON('fbase')\n!$OMP PARALLEL DO &\n!$OMP   SCHEDULE(STATIC) DEFAULT(SHARED) PRIVATE(iGP,w_GP_IP)\n"
+         "  DO iGP=nGP_str,nGP_end\n    w_GP_IP=w_GP(iGP)*dthet_dzeta\n    CALL X1_base%f%projectIPtoDOF(.FALSE.",
+         "  IF(dump_on())THEN !DBG\n" + dumps("    ", [("f_cY1", "coefY"), ("f_cYt1", "coefY_thet"), ("f_cYz1", "coefY_zeta"),
+                                                    ("f_cYs1", "coefY_s")], "EvalForce") + "  END IF !DBG\n")
+p.before("  __PERFON('sbase')\n!$OMP PARALLEL DO &\n!$OMP   SCHEDULE(STATIC) DEFAULT(SHARED) PRIVATE(iMode,iElem,iGP,iBase)\n"
+         "  DO iMode=1,modes\n    F_MHD3D%X1(:,iMode)=0.0_wp",
+         "  IF(dump_on())THEN !DBG\n" + dumps("    ", [("f_FGP1", "F_X1_GP_IP"), ("f_FdsGP1", "F_X1ds_GP_IP")], "EvalForce")
+         + "  END IF !DBG\n")
+
 # (e) BuildPrecond
 p.after("  CALL par_AllReduce(D_buf,'SUM')\n  __PERFOFF('par_Reduce_D_buf')\n",
         "  CALL dump_arr('precond_Dbuf',D_buf,'BuildPrecond') !DBG\n")

@@ -84,7 +84,7 @@ warns if OpenBLAS or MKL replaces the netlib libraries. The coordinate map 20 (F
 - `gvec.coils` (Biot-Savart) and `_state.minimize`;
 - MPI;
 - the Fortran visualisation outputs (`hmap_nvisu>0`, `visu1D/2D/3D>0`, `SFLout>-1`), `testlevel>0`, VMEC initial
-  equilibrium, and coordinate maps other than `which_hmap` 21 (axis and frame from a netCDF file) and 20 (Frenet);
+  equilibrium, and coordinate maps other than `which_hmap` 1 (torus with R and Z as coordinates), 21 (axis and frame from a netCDF file) and 20 (Frenet);
 - pygvec versions other than 1.5.1 are untested.
 
 Small differences: the text printed to GVEC's stdout file by `get_boozer` differs from the Fortran; calling

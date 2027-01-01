@@ -316,17 +316,12 @@ double gvec_mhd3d_eval_energy(gvec_mhd3d *m, const gvec_solvar *U, int callEvalA
   return W;
 }
 
-/* y(0:deg) = MATMUL(v(0:degGP), B(0:degGP,0:deg)) (inline MATMUL: fused accumulation over the inner index) */
+/* y(0:deg) = MATMUL(v(0:degGP), B(0:degGP,0:deg)), gfortran's inline expansion (objdump of EvalForce): per output an
+ * in-order sum over the inner index k = 0..degGP starting from 0, the products of blocks of 4 and 2 rounded, and the
+ * last product FUSED when the inner size degGP+1 is odd (scalar tail, vfmadd231sd): gvec_fdot. Sizes above the
+ * inline limit would go to the library matmul (different summation order); not reached for degGP <= 16. */
 static inline void vecmat(int nk, int nj, const double *v, int incv, const double *B, double *y) {
-  for (int j = 0; j < nj; j++) {
-    double s = 0.0;
-    for (int k = 0; k < nk; k++) {
-      double p = v[(size_t)incv * k] * B[k + (size_t)nk * j];
-      GVEC_NOFUSE(p);
-      s = s + p;
-    }
-    y[j] = s;
-  }
+  for (int j = 0; j < nj; j++) y[j] = gvec_fdot_acc(0.0, nk, v, incv, B + (size_t)nk * j, 1);
 }
 
 /* F(:,iMode) radial projection: sum over elements of MATMUL(F_GP, base_GP) [+ MATMUL(Fds_GP, base_ds_GP)] */
@@ -452,6 +447,10 @@ void gvec_mhd3d_eval_force(gvec_mhd3d *m, const gvec_solvar *U, int callEvalAux,
       bzz[k] = 0.5 * m->b_zeta[k] * m->b_zeta[k] * m->sdetJ[k];
     }
   }
+  if (gvec_dump_on()) { /* same names as the instrumented Fortran (tools/patch_dbg.py) */
+    gvec_dump_r2("f_dW", dW, mn, nGP); gvec_dump_r2("f_btt", btt, mn, nGP);
+    gvec_dump_r2("f_btz", btz, mn, nGP); gvec_dump_r2("f_bzz", bzz, mn, nGP);
+  }
   int mmax = m->X1_base.f.modes;
   if (m->X2_base.f.modes > mmax) mmax = m->X2_base.f.modes;
   if (m->LA_base.f.modes > mmax) mmax = m->LA_base.f.modes;
@@ -467,6 +466,10 @@ void gvec_mhd3d_eval_force(gvec_mhd3d *m, const gvec_solvar *U, int callEvalAux,
       cYz[k] = (2.0 * (-(bzz[k] * m->g_z1[k]) - btz[k] * m->g_t1[k]));
       cYs[k] = (dW[k] * m->J_h[k] * m->dX2_dthet[k]);
     }
+  if (gvec_dump_on()) {
+    gvec_dump_r2("f_cY1", cY, mn, nGP); gvec_dump_r2("f_cYt1", cYt, mn, nGP);
+    gvec_dump_r2("f_cYz1", cYz, mn, nGP); gvec_dump_r2("f_cYs1", cYs, mn, nGP);
+  }
   {
     const gvec_fbase *f = &m->X1_base.f;
     if (gvec_fbase_gpu_ok(f)) {
@@ -479,6 +482,9 @@ void gvec_mhd3d_eval_force(gvec_mhd3d *m, const gvec_solvar *U, int callEvalAux,
         project_row(m, f, 1, wg, DERIV_ZETA, cYz + IG(0, g), FGP, g, row);
         project_row(m, f, 0, wg, 0, cYs + IG(0, g), FdsGP, g, row);
       }
+    }
+    if (gvec_dump_on()) {
+      gvec_dump_r2("f_FGP1", FGP, nGP, m->X1_base.f.modes); gvec_dump_r2("f_FdsGP1", FdsGP, nGP, m->X1_base.f.modes);
     }
     radial_project(m, &m->X1_base, FGP, FdsGP, F->X1);
   }
@@ -596,6 +602,13 @@ static void precond_bc(const gvec_sbase *s, gvec_banded *P, const int BC[2]) {
   }
 }
 
+/* product rounded to double: the compiler may not fuse it into an add (see GVEC_NOFUSE in gvec_util.h) */
+static inline double rmul(double a, double b) {
+  double p = a * b;
+  GVEC_NOFUSE(p);
+  return p;
+}
+
 /* D_buf columns (0-based): 0 DX1_tt 1 DX1_tz 2 DX1_zz 3 DX1 4 DX1_ss 5 DX2_tt 6 DX2_tz 7 DX2_zz 8 DX2 9 DX2_ss
  * 10 DLA_tt 11 DLA_tz 12 DLA_zz */
 void gvec_mhd3d_build_precond(gvec_mhd3d *m) {
@@ -635,30 +648,44 @@ void gvec_mhd3d_build_precond(gvec_mhd3d *m) {
       /* D_ss = SUM(bbcov_sJ*(sJ_p*dXo_dthet)**2) */
       for (int i = 0; i < mn; i++) { double t = sJp[i] * dXo_dthet[i]; A[i] = bb[i]; B[i] = t * t; }
       COL(o + 4) = sw * gvec_fdot(mn, A, 1, B, 1);
+      /* The loops below reproduce the floating-point operations of the gfortran -O3 -march=native loops of
+       * BuildPrecond (objdump of mhd3d_evalfunc.F90.o, docs/HISTORY.md): every product that is rounded is rounded
+       * (rmul), every fused one is an explicit fma, so the result does not depend on how gcc contracts this C code.
+       * Each SUM is vectorised in blocks of 4 and 2 elements and ends in a scalar loop for the last element of an odd
+       * count; the scalar version fuses differently in D_tt and D_tz of X1 (tail), the others use one pattern. */
+      int odd = mn & 1;
       /* D = SUM((sJ_h*Jh_dq)*(bbcov_sJ*(sJ_h*Jh_dq) - sdetJ*(b_t*(b_t*gtt_dq + 2*b_z*gtz_dq) + b_z*b_z*gzz_dq))) */
       for (int i = 0; i < mn; i++) {
-        A[i] = sJh[i] * Jdq[i];
-        B[i] = bb[i] * (sJh[i] * Jdq[i]) - sd[i] * (bt[i] * (bt[i] * gtt[i] + 2.0 * bz[i] * gtz[i]) + bz[i] * bz[i] * gzz[i]);
+        double Y = rmul(sJh[i], Jdq[i]);
+        double in1 = fma(bt[i], gtt[i], rmul(bz[i] + bz[i], gtz[i]));
+        double Q = fma(in1, bt[i], rmul(rmul(bz[i], bz[i]), gzz[i]));
+        A[i] = Y;
+        B[i] = fma(Y, bb[i], -rmul(Q, sd[i]));
       }
       COL(o + 3) = sw * gvec_fdot(mn, A, 1, B, 1);
       /* D_tt = SUM(bbcov_sJ*(sJ_p*dXo_ds)**2 + b_t*sdetJ*((+-2*(sJ_p*dXo_ds))*(b_t*g_t + b_z*g_z) + b_t*Gh)) */
       for (int i = 0; i < mn; i++) {
-        double t = sJp[i] * dXo_ds[i];
-        if (v == 0)
-          E[i] = bb[i] * (t * t) + bt[i] * sd[i] * ((2.0 * t) * (bt[i] * gt[i] + bz[i] * gz[i]) + bt[i] * Gh[i]);
-        else
-          E[i] = bb[i] * (t * t) + bt[i] * sd[i] * (-((2.0 * t) * (bt[i] * gt[i] + bz[i] * gz[i])) + bt[i] * Gh[i]);
+        int tail = odd && i == mn - 1;
+        double t = rmul(sJp[i], dXo_ds[i]), t2 = t + t;
+        double inner = fma(bt[i], gt[i], rmul(bz[i], gz[i]));
+        double Z;
+        if (v == 1) Z = fma(bt[i], Gh[i], -rmul(t2, inner));
+        else if (tail) Z = fma(bt[i], Gh[i], rmul(t2, inner));
+        else Z = fma(t2, inner, rmul(bt[i], Gh[i]));
+        E[i] = fma(rmul(t, t), bb[i], rmul(rmul(bt[i], sd[i]), Z));
       }
       { double s = 0.0; for (int i = 0; i < mn; i++) s = s + E[i]; COL(o + 0) = sw * s; }
       /* D_tz = SUM(b_z*sdetJ*((+-2*(sJ_p*dXo_ds))*(b_t*g_t + b_z*g_z) + b_t*2*Gh)) */
       for (int i = 0; i < mn; i++) {
-        double t = sJp[i] * dXo_ds[i];
-        A[i] = bz[i] * sd[i];
-        if (v == 0) B[i] = (2.0 * t) * (bt[i] * gt[i] + bz[i] * gz[i]) + bt[i] * 2.0 * Gh[i];
-        else B[i] = -((2.0 * t) * (bt[i] * gt[i] + bz[i] * gz[i])) + bt[i] * 2.0 * Gh[i];
+        int tail = odd && i == mn - 1;
+        double t = rmul(sJp[i], dXo_ds[i]), t2 = t + t, b2 = bt[i] + bt[i];
+        double inner = fma(bt[i], gt[i], rmul(bz[i], gz[i]));
+        A[i] = rmul(bz[i], sd[i]);
+        if (v == 1) B[i] = fma(b2, Gh[i], -rmul(t2, inner));
+        else if (tail) B[i] = fma(b2, Gh[i], rmul(t2, inner));
+        else B[i] = fma(t2, inner, rmul(b2, Gh[i]));
       }
-      COL(o + 1) = sw * gvec_fdot(mn, A, 1, B, 1);
-      /* D_zz = SUM(b_z*b_z*sdetJ*Gh) */
+      COL(o + 1) = sw * gvec_fdot(mn, A, 1, B, 1);      /* D_zz = SUM(b_z*b_z*sdetJ*Gh) */
       for (int i = 0; i < mn; i++) A[i] = bz[i] * bz[i] * sd[i];
       COL(o + 2) = sw * gvec_fdot(mn, A, 1, Gh, 1);
       (void)sg;

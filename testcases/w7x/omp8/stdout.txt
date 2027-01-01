@@ -1,0 +1,243 @@
+====================================================================================================================================
+%%% Sys date : 2026-12-31 18:14:21
+====================================================================================================================================
+*    - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   *
+*   - - - - - - - - - - - - GGGGGGGGGGGGGGG - VVVVVVVV  - - - -  VVVVVVVV - EEEEEEEEEEEEEEEEEEEEEE  - - - - CCCCCCCCCCCCCCC - -    *
+*    - - - - - - - - - - GGGG::::::::::::G - V::::::V  - - - -  V::::::V - E::::::::::::::::::::E  - - - CCCC::::::::::::C - - -   *
+*   - - - - - - - - - GGG:::::::::::::::G - V::::::V  - - - -  V::::::V - E::::::::::::::::::::E  - - CCC:::::::::::::::C - - -    *
+*    - - - - - - -  GG:::::GGGGGGGG::::G - V::::::V  - - - -  V::::::V - EEE:::::EEEEEEEEE::::E  -  CC:::::CCCCCCCC::::C - - - -   *
+*   - - - - - - - GG:::::GG  - - GGGGGG -  V:::::V  - - - -  V:::::V  - - E:::::E - - - EEEEEE  - CC:::::CC - -  CCCCCC - - - -    *
+*    - - - - - - G:::::GG  - - - - - - - - V:::::V - - - - V:::::V - - - E:::::E - - - - - - - - C:::::CC  - - - - - - - - - - -   *
+*   - - - - - - G:::::G - - - - - - - - -  V:::::V  - -  V:::::V  - - - E:::::EEEEEEEEEEE - - - C:::::C - - - - - - - - - - - -    *
+*    - - - - - G:::::G -  GGGGGGGGGG - - - V:::::V - - V:::::V - - - - E:::::::::::::::E - - - C:::::C - - - - - - - - - - - - -   *
+*   - - - - - G:::::G -  G::::::::G - - -  V:::::V   V:::::V  - - - - E:::::::::::::::E - - - C:::::C - - - - - - - - - - - - -    *
+*    - - - - G:::::G -  GGGGG::::G - - - - V:::::V V:::::V - - - - - E:::::EEEEEEEEEEE - - - C:::::C - - - - - - - - - - - - - -   *
+*   - - - - G:::::G - - -  G::::G - - - -  V:::::V:::::V  - - - - - E:::::E - - - - - - - - C:::::C - - - - - - - - - - - - - -    *
+*    - - -  G:::::G  - -  G::::G - - - - - V:::::::::V - - - - - - E:::::E - - - EEEEEE  -  C:::::C  - -  CCCCCC - - - - - - - -   *
+*   - - - - G::::::GGGGGGG::::G - - - - -  V:::::::V  - - - - - EEE:::::EEEEEEEEE::::E  - - C::::::CCCCCCC::::C - - - - - - - -    *
+*    - - - - G:::::::::::::::G - - - - - - V:::::V - - - - - - E::::::::::::::::::::E  - - - C:::::::::::::::C - - - - - - - - -   *
+*   - - - - - GG::::GGGG::::G - - - - - -  V:::V  - - - - - - E::::::::::::::::::::E  - - - - CC::::::::::::C - - - - - - - - -    *
+*    - - - - -  GGGG  GGGGGG - - - - - - - VVV - - - - - - - EEEEEEEEEEEEEEEEEEEEEE  - - - - -  CCCCCCCCCCCC - - - - - - - - - -   *
+*   - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -    *
+====================================================================================================================================
+   Number of OpenMP threads :      8
+====================================================================================================================================
+GIT_BRANCH: 'HEAD' ,GIT_HASH: 'a29d55d48776a135a1987cfb2026d001e3005957'
+ THIS IS AN OUTPUT OF THE GVEC OPTIONS USED IN CMAKE:
+   CMAKE-OPTION :                CMAKE_HOSTNAME  :                                         
+   CMAKE-OPTION :              CMAKE_BUILD_TYPE  :                                  Release
+   CMAKE-OPTION :        CMAKE_Fortran_COMPILER  :                        /usr/bin/gfortran
+   CMAKE-OPTION :              CMAKE_C_COMPILER  :                              /usr/bin/cc
+   CMAKE-OPTION :            CMAKE_CXX_COMPILER  :                             /usr/bin/c++
+   CMAKE-OPTION :                  COMPILE_GVEC  :                                       On
+   CMAKE-OPTION :    COMPILE_GVEC_AS_STATIC_LIB  :                                       On
+   CMAKE-OPTION :      COMPILE_GVEC_TO_CASTOR3D  :                                      OFF
+   CMAKE-OPTION :          COMPILE_GVEC_TO_GENE  :                                      OFF
+   CMAKE-OPTION :          COMPILE_GVEC_TO_HOPR  :                                      OFF
+   CMAKE-OPTION :         COMPILE_GVEC_TO_JOREK  :                                      OFF
+   CMAKE-OPTION :                COMPILE_PYGVEC  :                                      OFF
+   CMAKE-OPTION :            COMPILE_SRC_PYGVEC  :                                       ON
+   CMAKE-OPTION :  GVEC_ADD_COMPILE_FLAGS_MACHIN :                            -march=native
+   CMAKE-OPTION :               GVEC_BINARY_DIR  :         ~/gvec_v151/build_omp
+   CMAKE-OPTION :                 GVEC_FIX_HMAP  :                                      off
+   CMAKE-OPTION :             GVEC_IS_TOP_LEVEL  :                                       ON
+   CMAKE-OPTION :               GVEC_SOURCE_DIR  :                   ~/gvec_v151
+   CMAKE-OPTION :           LINK_GVEC_TO_NETCDF  :                                       On
+   CMAKE-OPTION :                  USE_FTIMINGS  :                                      OFF
+   CMAKE-OPTION :                       USE_MPI  :                                      OFF
+   CMAKE-OPTION :                    USE_OPENMP  :                                       ON
+   CMAKE-OPTION :                    USE_VISU_J  :                                      off
+====================================================================================================================================
+ | Reading from file "parameter.ini":
+ |                        testdbg |                                 F | DEFAULT | 
+ |                      testlevel |                                -1 | DEFAULT | 
+INIT OUTPUT ...
+ |                    ProjectName |                           W7X_ini | *CUSTOM | 
+... DONE
+====================================================================================================================================
+INIT ANALYZE ...
+ |                         visu1D |                                -1 | DEFAULT | 
+ |                         visu2D |                                -1 | DEFAULT | 
+ |                         visu3D |                                -1 | DEFAULT | 
+ |                    outfileType |                                12 | *CUSTOM | 
+ |                       visu_min |         Real array of size (   3) | *CUSTOM |  0.00 0.00 0.00
+ |                       visu_max |         Real array of size (   3) | *CUSTOM |  1.00 1.00 0.10
+ |                         SFLout |                                -1 | DEFAULT | 
+... DONE
+====================================================================================================================================
+INIT MHD3D ...
+ |           whichInitEquilibrium |                                 0 | *CUSTOM | 
+ |                  MinimizerType |                                10 | *CUSTOM | 
+ |                    PrecondType |                                 1 | *CUSTOM | 
+ |                     dW_allowed |                       0.10000E-09 | DEFAULT | 
+ |                        maxIter |                               100 | *CUSTOM | 
+ |                     outputIter |                               100 | DEFAULT | 
+ |                        logIter |                               100 | DEFAULT | 
+ |                     nLogScreen |                                 1 | DEFAULT | 
+ |                   minimize_tol |                       0.10000E-07 | *CUSTOM | 
+ |                       start_dt |                       0.50000E+00 | *CUSTOM | 
+ |                doCheckDistance |                                 F | DEFAULT | 
+ |                    doCheckAxis |                                 T | DEFAULT | 
+ |                        fac_nyq |                                 4 | DEFAULT | 
+ |                        init_LA |                                 T | *CUSTOM | 
+ |                     which_hmap |                                 1 | *CUSTOM | 
+    INIT HMAP :: TORUS WITH X1:=R, X2:=Z, zeta := toroidal angle  ...
+    ...DONE.
+ |                            nfp |                                 5 | *CUSTOM | 
+ |                        PHIEDGE |                       0.21500E+01 | *CUSTOM | 
+ |                     iota_scale |                      -0.10000E+01 | *CUSTOM | 
+ |                      iota_type |                        polynomial | *CUSTOM | 
+ |                     iota_coefs |         Real array of size (  10) | *CUSTOM | -0.86 0.08-0.31 0.47-0.24-3.1310.15*****
+                                                                                 |  9.74-2.66
+ |                     pres_scale |                       0.10000E+01 | DEFAULT | 
+ |                      pres_type |                        polynomial | *CUSTOM | 
+ |                     pres_coefs |         Real array of size (   6) | *CUSTOM | ******************************
+ |            getBoundaryFromFile |                                -1 | DEFAULT | 
+ |                       X1X2_deg |                                 5 | *CUSTOM | 
+ |                X1X2_continuity |                                 4 | DEFAULT | 
+ |                      X1_mn_max |      Integer array of size (   2) | *CUSTOM |     9   10
+ |                      X2_mn_max |      Integer array of size (   2) | *CUSTOM |     9   10
+ |                     X1_sin_cos |                             _cos_ | *CUSTOM | 
+ |                     X2_sin_cos |                             _sin_ | *CUSTOM | 
+ |                         LA_deg |                                 5 | *CUSTOM | 
+ |                  LA_continuity |                                 4 | DEFAULT | 
+ |                      LA_mn_max |      Integer array of size (   2) | *CUSTOM |     9   10
+ |                     LA_sin_cos |                             _sin_ | *CUSTOM | 
+
+    fac_nyq =    4 hmap%n_max =    0  ==> interpolation points mn_nyq=(     37 ,     41 )
+
+ |                sgrid_grid_type |                                 4 | *CUSTOM | 
+ |                          degGP |                                 8 | *CUSTOM | 
+ |                   sgrid_nElems |                                11 | *CUSTOM | 
+    INIT sGrid type nElems=     11 grid_type=   4 ...
+    ... DONE
+    INIT sBase type: degree=   5 gauss points per elem =   8 continuity=   4 ...
+    ... DONE
+    INIT fBase type: mn_max= (     9 ,     10 ), mn_nyq =     37 ,     41 )
+      nfp    =    5 exclude_mn_zero =  F ,  sin/cos : _cos_ ...
+    ... DONE
+ |       X1X2_BCtype_axis_mn_zero |                                 0 | DEFAULT | 
+ |        X1X2_BCtype_axis_m_zero |                                 0 | DEFAULT | 
+ |   X1X2_BCtype_axis_m_odd_first |                                 0 | DEFAULT | 
+ |         X1X2_BCtype_axis_m_odd |                                 0 | DEFAULT | 
+ |        X1X2_BCtype_axis_m_even |                                 0 | DEFAULT | 
+ |         LA_BCtype_axis_mn_zero |                                 0 | DEFAULT | 
+ |          LA_BCtype_axis_m_zero |                                 0 | DEFAULT | 
+ |     LA_BCtype_axis_m_odd_first |                                 0 | DEFAULT | 
+ |           LA_BCtype_axis_m_odd |                                 0 | DEFAULT | 
+ |          LA_BCtype_axis_m_even |                                 0 | DEFAULT | 
+ |              init_average_axis |                                 F | DEFAULT | 
+    ... read axis data for X1:
+ |                  X1_a_cos(0;0) |                       0.55963E+01 | *CUSTOM | 
+ |                  X1_a_cos(0;1) |                       0.35860E+00 | *CUSTOM | 
+ |                  X1_a_cos(0;2) |                       0.20130E-01 | *CUSTOM | 
+    ... read axis data for X2:
+ |                  X2_a_sin(0;1) |                       0.28765E+00 | *CUSTOM | 
+ |                  X2_a_sin(0;2) |                       0.20350E-01 | *CUSTOM | 
+    ... read edge boundary data for X1:
+ |                  X1_b_cos(0;0) |                       0.55000E+01 | *CUSTOM | 
+ |                  X1_b_cos(0;1) |                       0.23540E+00 | *CUSTOM | 
+ |                  X1_b_cos(0;2) |                       0.12650E-01 | *CUSTOM | 
+ |                  X1_b_cos(0;3) |                       0.19800E-02 | *CUSTOM | 
+ |                 X1_b_cos(1;-2) |                      -0.31350E-01 | *CUSTOM | 
+ |                 X1_b_cos(1;-1) |                      -0.22330E+00 | *CUSTOM | 
+ |                  X1_b_cos(1;0) |                       0.47685E+00 | *CUSTOM | 
+ |                  X1_b_cos(1;1) |                      -0.12100E-01 | *CUSTOM | 
+ |                  X1_b_cos(1;2) |                      -0.17050E-02 | *CUSTOM | 
+ |                 X1_b_cos(2;-4) |                      -0.17600E-02 | *CUSTOM | 
+ |                 X1_b_cos(2;-3) |                      -0.18700E-02 | *CUSTOM | 
+ |                 X1_b_cos(2;-2) |                       0.55000E-01 | *CUSTOM | 
+ |                 X1_b_cos(2;-1) |                       0.10065E+00 | *CUSTOM | 
+ |                  X1_b_cos(2;0) |                       0.61600E-01 | *CUSTOM | 
+ |                  X1_b_cos(2;1) |                       0.13750E-02 | *CUSTOM | 
+ |                 X1_b_cos(3;-4) |                       0.12650E-02 | *CUSTOM | 
+ |                 X1_b_cos(3;-3) |                      -0.67650E-02 | *CUSTOM | 
+ |                 X1_b_cos(3;-2) |                       0.64350E-02 | *CUSTOM | 
+ |                 X1_b_cos(3;-1) |                       0.11165E-01 | *CUSTOM | 
+ |                  X1_b_cos(3;0) |                       0.20350E-03 | *CUSTOM | 
+ |                 X1_b_cos(4;-3) |                      -0.27390E-02 | *CUSTOM | 
+ |                 X1_b_cos(4;-2) |                      -0.68750E-02 | *CUSTOM | 
+    ... read edge boundary data for X2:
+ |                  X2_b_sin(0;1) |                       0.11550E+00 | *CUSTOM | 
+ |                  X2_b_sin(0;2) |                       0.12650E-01 | *CUSTOM | 
+ |                  X2_b_sin(0;3) |                       0.19800E-02 | *CUSTOM | 
+ |                 X2_b_sin(1;-2) |                       0.31350E-01 | *CUSTOM | 
+ |                 X2_b_sin(1;-1) |                       0.22330E+00 | *CUSTOM | 
+ |                  X2_b_sin(1;0) |                       0.62315E+00 | *CUSTOM | 
+ |                  X2_b_sin(1;1) |                      -0.12100E-01 | *CUSTOM | 
+ |                  X2_b_sin(1;2) |                      -0.17050E-02 | *CUSTOM | 
+ |                 X2_b_sin(2;-4) |                       0.17600E-02 | *CUSTOM | 
+ |                 X2_b_sin(2;-3) |                       0.17600E-02 | *CUSTOM | 
+ |                 X2_b_sin(2;-2) |                      -0.55000E-01 | *CUSTOM | 
+ |                 X2_b_sin(2;-1) |                       0.13200E+00 | *CUSTOM | 
+ |                  X2_b_sin(2;0) |                       0.64350E-01 | *CUSTOM | 
+ |                  X2_b_sin(2;1) |                       0.13750E-02 | *CUSTOM | 
+ |                 X2_b_sin(3;-4) |                      -0.12650E-02 | *CUSTOM | 
+ |                 X2_b_sin(3;-3) |                       0.67650E-02 | *CUSTOM | 
+ |                 X2_b_sin(3;-2) |                       0.64350E-02 | *CUSTOM | 
+ |                 X2_b_sin(3;-1) |                      -0.11165E-01 | *CUSTOM | 
+ |                  X2_b_sin(3;0) |                       0.20350E-03 | *CUSTOM | 
+ |                 X2_b_sin(4;-3) |                       0.27390E-02 | *CUSTOM | 
+ |                 X2_b_sin(4;-2) |                      -0.68750E-02 | *CUSTOM | 
+ |               boundary_perturb |                                 F | DEFAULT | 
+ |          boundary_perturb_type |                            legacy | DEFAULT | 
+ |         boundary_perturb_depth |                       0.60000E+00 | DEFAULT | 
+INIT MHD3D_EVALFUNC...
+... DONE
+====================================================================================================================================
+...DONE
+====================================================================================================================================
+------------------------------------------------------------------------------------------------------------------------------------
+ THE FOLLOWING INI-FILE PARAMETERS WERE IGNORED:
+ |- which_visu=0
+ |- np_1d=5
+ |- np_visu_bc=10,20
+ |- visu_bc_min=0.,0.
+ |- visu_bc_max=1.,1.
+ |- np_visu_planes=2,3,4
+ |- np_visu_3d=2,3,4
+ |- sflout_radialpos=0.1,0.5,1.0
+ |- sflout_mn_max=10,10
+ |- sflout_mn_pts=8,12
+------------------------------------------------------------------------------------------------------------------------------------
+    INITIALIZE SOLUTION...
+                           ...
+    ... Initialize lambda from mapping ...
+    |       10%       20%       30%       40%       50%       60%       70%       80%       90%      100%| ... of       16
+    |....................................................................................................| [    1.45 sec ]
+     init lambda took [      1.45 sec]
+   WRITE SOLUTION VARIABLE TO FILE    "W7X_ini_State_0000_00000000.dat" ... ......DONE.
+        |Force|=  0.6448E-01 0.5449E-01 0.1090E-04
+    ...DONE
+====================================================================================================================================
+ INITIALIZATION FINISHED! [    2.79 sec ]
+====================================================================================================================================
+%%%%%  START ITERATION, dt=  0.5000E+00  %%%%%%%%%%%%%%%%%
+%% Sys date : 2026-12-31 18:14:24
+%% dU = |Force|=  0.64478519778255E-01 0.54494462726199E-01 0.10895463675839E-04
+%% accel.GD: tau=  0.7500E-01 |vel|=  0.0000E+00 0.0000E+00 0.0000E+00
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+               1...deltaW=0.26E-01> 0.1E-09*W_MHD3D_0, skip step and decrease stepsize to dt= 0.4500E+00
+               6...deltaW=0.52E-02> 0.1E-09*W_MHD3D_0, skip step and decrease stepsize to dt= 0.4050E+00
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Sys date : 2026-12-31 18:15:31
+%% #ITERATIONS=      100, #skippedIter (Jac/dW)=        0       0
+%% t_pseudo=  0.4082E+02, min/max dt=  0.4050E+00 0.4050E+00
+%% W_MHD3D=  0.10038602780490E+03, min/max/sum deltaW=  -0.2196E-01 -0.1734E-03 -0.1771E+00
+%% dU = |Force|=  0.29154174737689E-03 0.99993982383778E-04 0.22843462163939E-02
+%% accel.GD: tau=  0.2577E-01 |vel|=  0.1988E-02 0.6443E-03 0.1501E-01
+%% axis position (X1,X2,zeta=0     ):   0.59764785819298E+01  0.00000000000000E+00
+%% axis position (X1,X2,zeta=pi/nfp):   0.52270472827608E+01 -0.29632373760622E-16
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+##########################  OUTPUT ##################################
+   WRITE SOLUTION VARIABLE TO FILE    "W7X_ini_State_0000_00000100.dat" ... ......DONE.
+#####################################################################
+maximum iteration count exceeded
+... DONE.
+====================================================================================================================================
+ FUNCTIONAL MINIMISATION FINISHED! [   67.89 sec ], corresponding to [  678.86 msec/iteration ]
+====================================================================================================================================
+%%% Sys date : 2026-12-31 18:15:31
+====================================================================================================================================
+ GVEC SUCESSFULLY FINISHED! [   70.69 sec ]
+====================================================================================================================================

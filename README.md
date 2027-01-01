@@ -81,7 +81,7 @@ Compared with the serial Fortran GVEC v1.5.1 build on the reference cases (norm-
 
 | Setting | Bit-identical to Fortran v1.5.1 | Measured difference |
 |---|---|---|
-| default build, coordinate map 21 | yes | 0 (states, minimizer log, printed output, all pygvec evaluations) |
+| default build, coordinate maps 1 and 21 | yes | 0 (states, minimizer log, printed output, all pygvec evaluations) |
 | coordinate map 20 (Frenet) | no | states within 1e-12; printed log differs in the last digits |
 | `GVEC_FBASE_CACHE_MB` (any value) | yes | 0 (changes memory use only) |
 | `-DGVEC_CUDA=ON` build without `GVEC_GPU` | yes | 0 (the CPU code runs unchanged) |
@@ -99,12 +99,12 @@ sums are not. The Fortran OpenMP build itself differs from the serial build by 3
 
 ## Supported features
 
-Coordinate maps `which_hmap` 21 (axis and frame from a netCDF file; bit-identical) and 20 (Frenet frame; states
+Coordinate maps `which_hmap` 1 (torus with R and Z as coordinates; bit-identical), 21 (axis and frame from a netCDF file; bit-identical) and 20 (Frenet frame; states
 within 1e-12), polynomial and B-spline profiles, the B-spline radial basis, restarts, fixed iota and zero net current
 (through pygvec), the accelerated and the plain gradient-descent minimizer, all `_state` evaluation routines of
 pygvec, the PEST and Boozer transforms.
 
-Not supported (these stop with `NotImplementedError`): other coordinate maps, VMEC initialisation, the Fortran
+Not supported (these stop with `NotImplementedError`): coordinate maps 3 and 10, VMEC initialisation, the Fortran
 visualisation outputs (`hmap_nvisu>0`, `visu1D/2D/3D>0`, `SFLout>-1`), `testlevel>0`, MPI, `gvec.coils`,
 `_state.minimize`. pygvec versions other than 1.5.1 are untested.
 

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Coordinate maps which_hmap=21 (G-frame netCDF, production) and 20 (Frenet): Fortran GVEC v1.5.1 vs C port.
+# Coordinate maps which_hmap=21 (G-frame netCDF), 20 (Frenet) and 1 (torus R,Z): Fortran GVEC v1.5.1 vs C port.
 # usage: run_hmap_test.sh [flags]   flags: C optimisation flags (default: same as the Fortran build)
 T=$(cd "$(dirname "$0")" && pwd); S=$T/../src; TOOLS=$T/../tools
 source "$T/env.sh"; need_gfortran; need_fortran_build
@@ -21,6 +21,7 @@ FR=$GVEC_REF/frenet_QH_nfp7_untwisted/input/parameter.ini
 [ -f "$NC" ] && [ -f "$FR" ] || { echo "need a which_hmap=21 case and frenet_QH_nfp7_untwisted in $GVEC_REF"; exit 1; }
 cp "$NC" Gframe.nc
 printf 'which_hmap = 21\nhmap_ncfile = Gframe.nc\n' > h21.ini
+printf 'which_hmap = 1\nnfp = 3\n' > h1.ini
 sed -E 's/hmap_nvisu *= *-?[0-9]+/hmap_nvisu = -1/' "$FR" > h20.ini
 gfortran $FFLAGS -c "$TOOLS/dbg_dump.F90" -o dump.o || exit 1
 gfortran $FFLAGS -I$B/include -I. "$T/hmap_f.f90" dump.o $LIBS -o hmap_f || exit 1
@@ -28,7 +29,7 @@ gcc -std=gnu11 $CFLAGS -ffp-contract=off -Wall -I"$S" -c "$S/gemm.c" -o gemm.o |
 gcc -std=gnu11 $CFLAGS -Wall -Wextra -I"$S" "$T/hmap_c.c" gemm.o "$S/hmap.c" "$S/fbase.c" "$S/sbase.c" "$S/bspline.c" "$S/linalg.c" \
   "$S/ncfile.c" "$S/readin.c" "$S/gvec_util.c" "$S/ffmt.c" $(pkg-config --cflags --libs netcdf) \
   $L/liblapack.so $L/libblas.so -lmvec -lm -o hmap_c || exit 1
-for w in 21 20; do
+for w in 21 20 1; do
   GVEC_DUMP_DIR=$W/f OMP_NUM_THREADS=1 ./hmap_f h$w.ini $w > f$w.log 2>&1 || { echo "Fortran $w failed"; tail -20 f$w.log; exit 1; }
   ./hmap_c h$w.ini $w $W/f $W/c > c$w.log 2>&1 || { echo "C $w failed"; tail -20 c$w.log; exit 1; }
 done

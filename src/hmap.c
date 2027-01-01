@@ -540,6 +540,99 @@ static inline void frenet_eval_all_e(const gvec_hmap_aux *xv, double q1, double 
   *g_zz_dq2 = -(2.0 * lp * tau * (dX1_dz + G31));
 }
 
+/* =================================================================================== id 1: hmap_RZ */
+/* Torus with X1 = R, X2 = Z and zeta the toroidal angle (hmap_RZ.F90):
+ *   x = (R cos(zeta), -R sin(zeta), Z),  G = diag(1, 1, R^2),  Jh = R.
+ * No parameters, no auxiliary data. The Fortran type overrides only eval_all and the pointwise routines; the "_aux"
+ * variants are the defaults of c_hmap.F90, which call the pointwise routines with (q1, q2, xv%zeta), as done here. */
+
+static void RZ_init(gvec_hmap *h) {
+  hmap_generation++;
+  memset(h, 0, sizeof *h);
+  h->which_hmap = 1;
+  h->nfp = -1;  /* not set by the map: nfp comes from the parameter file */
+  h->n_max = 0;
+  fprintf(gvec_out, "    INIT HMAP :: TORUS WITH X1:=R, X2:=Z, zeta := toroidal angle  ...\n");
+  fprintf(gvec_out, "    ...DONE.\n");
+}
+
+static void RZ_init_aux(double zeta, int do2, gvec_hmap_aux *xv) {
+  memset(xv, 0, sizeof *xv);
+  xv->do_2nd_der = do2;
+  xv->zeta = zeta;
+}
+
+static inline void RZ_eval_all_e(const gvec_hmap_aux *xv, double q1, double q2, double dX1_dt, double dX2_dt,
+                                 double dX1_dz, double dX2_dz, double *Jh, double *g_tt, double *g_tz, double *g_zz,
+                                 double *Jh_dq1, double *g_tt_dq1, double *g_tz_dq1, double *g_zz_dq1, double *Jh_dq2,
+                                 double *g_tt_dq2, double *g_tz_dq2, double *g_zz_dq2, double *g_t1, double *g_t2,
+                                 double *g_z1, double *g_z2, double *Gh11, double *Gh22) {
+  (void)xv; (void)q2;
+  *Gh11 = 1.0;
+  *Gh22 = 1.0;
+  *Jh = q1;
+  *Jh_dq1 = 1.0;
+  *Jh_dq2 = 0.0;
+  *g_t1 = dX1_dt;
+  *g_t2 = dX2_dt;
+  *g_z1 = dX1_dz;
+  *g_z2 = dX2_dz;
+  *g_tt = dX1_dt * (*g_t1) + dX2_dt * (*g_t2);
+  *g_tz = dX1_dt * (*g_z1) + dX2_dt * (*g_z2);
+  *g_zz = dX1_dz * (*g_z1) + dX2_dz * (*g_z2) + q1 * q1;
+  *g_tt_dq1 = 0.0;
+  *g_tt_dq2 = 0.0;
+  *g_tz_dq1 = 0.0;
+  *g_tz_dq2 = 0.0;
+  *g_zz_dq1 = 2.0 * q1;
+  *g_zz_dq2 = 0.0;
+}
+
+static void RZ_eval(const double q[3], double x[3]) {
+  double R = q[0], Z = q[1], zeta = q[2];
+  x[0] = R * cos(zeta);
+  x[1] = -R * sin(zeta);
+  x[2] = Z;
+}
+
+/* gfortran SLP-vectorises the first two components (objdump of hmap_RZ.F90.o): qv3*q1 and the products with qv1 are
+ * rounded, the product with qv3*q1 is fused into the difference (vfnmadd231pd):
+ *   out1 = fma(-sin, qv3*q1, qv1*cos),  out2 = fma(-cos, qv3*q1, -(qv1*sin)) */
+static void RZ_eval_dxdq(const double q[3], const double qv[3], double out[3]) {
+  double sinzeta = sin(q[2]), coszeta = cos(q[2]);
+  double t = qv[2] * q[0], p0 = qv[0] * coszeta, p1 = qv[0] * sinzeta;
+  GVEC_NOFUSE(t); GVEC_NOFUSE(p0); GVEC_NOFUSE(p1);
+  out[0] = fma(-sinzeta, t, p0);
+  out[1] = fma(-coszeta, t, -p1);
+  out[2] = qv[1];
+}
+
+static void RZ_get_dx_dqi(const double q[3], double d1[3], double d2[3], double d3[3]) {
+  double sinzeta = sin(q[2]), coszeta = cos(q[2]);
+  d1[0] = coszeta; d1[1] = -sinzeta; d1[2] = 0.0;
+  d2[0] = 0.0; d2[1] = 0.0; d2[2] = 1.0;
+  d3[0] = -q[0] * sinzeta; d3[1] = -q[0] * coszeta; d3[2] = 0.0;
+}
+
+static void RZ_get_ddx_dqij(const double q[3], double d11[3], double d12[3], double d13[3], double d22[3], double d23[3],
+                            double d33[3]) {
+  double sinzeta = sin(q[2]), coszeta = cos(q[2]);
+  for (int i = 0; i < 3; i++) { d11[i] = 0.0; d12[i] = 0.0; d22[i] = 0.0; d23[i] = 0.0; }
+  d13[0] = -sinzeta; d13[1] = -coszeta; d13[2] = 0.0;
+  d33[0] = -q[0] * coszeta; d33[1] = q[0] * sinzeta; d33[2] = 0.0;
+}
+
+/* SUM(qL * (/qR1, qR2, qG1**2 * qR3/)): products 1 and 2 rounded and added in order, product 3 fused (objdump) */
+#define RZ_SUM3(a, b) dot3v(a, b)
+static double RZ_eval_gij(const double qL[3], const double qG[3], const double qR[3]) {
+  double t[3] = {qR[0], qR[1], (qG[0] * qG[0]) * qR[2]};
+  return RZ_SUM3(qL, t);
+}
+
+static double RZ_eval_gij_dq(const double qL[3], const double qG[3], const double qR[3], const double qv[3]) {
+  return (qL[2] * 2.0 * qG[0] * qR[2]) * qv[0];
+}
+
 /* =================================================================================== generic */
 
 void gvec_hmap_new(gvec_hmap *h, int which_hmap) {
@@ -569,8 +662,10 @@ void gvec_hmap_new(gvec_hmap *h, int which_hmap) {
     int f0 = 0, omnig = readin_getlogical("hmap_omnig", &f0, 0);
     gvec_hmap_frenet_init_params(h, nfp, n_max, nvisu, rc, rs, zc, zs, omnig);
     free(z); free(rc);
-  } else if (which_hmap == 1 || which_hmap == 3 || which_hmap == 10) {
-    GVEC_ABORT("NotImplementedError", "hmap %d is not ported yet (only 20 and 21)", which_hmap);
+  } else if (which_hmap == 1) {
+    RZ_init(h);
+  } else if (which_hmap == 3 || which_hmap == 10) {
+    GVEC_ABORT("NotImplementedError", "hmap %d is not ported yet (only 1, 20 and 21)", which_hmap);
   } else {
     GVEC_ABORT(NULL, "this hmap choice does not exist  !");
   }
@@ -590,6 +685,7 @@ void gvec_hmap_free(gvec_hmap *h) {
 void gvec_hmap_init_aux(const gvec_hmap *h, double zeta, int do_2nd_der, gvec_hmap_aux *xv) {
   if (h->which_hmap == 21) axisNB_init_aux(h, zeta, do_2nd_der, xv);
   else if (h->which_hmap == 20) frenet_init_aux(h, zeta, do_2nd_der, xv);
+  else if (h->which_hmap == 1) RZ_init_aux(zeta, do_2nd_der, xv);
   else GVEC_ABORT(NULL, "hmap_new_auxvar: this hmap class is not implemented  !");
 }
 
@@ -619,6 +715,7 @@ void gvec_hmap_eval_all(const gvec_hmap *h, const int ndims[3], int dim_zeta, co
   if (dim_zeta < 1 || dim_zeta > 3) GVEC_ABORT(NULL, "hmap eval_all: dim_zeta must be 1, 2 or 3");
   if (h->which_hmap == 21) { EVAL_ALL_LOOP(axisNB_eval_all_e) }
   else if (h->which_hmap == 20) { EVAL_ALL_LOOP(frenet_eval_all_e) }
+  else if (h->which_hmap == 1) { EVAL_ALL_LOOP(RZ_eval_all_e) }
   else GVEC_ABORT(NULL, "hmap eval_all: hmap not implemented");
 }
 #undef EVAL_ALL_LOOP
@@ -626,7 +723,9 @@ void gvec_hmap_eval_all(const gvec_hmap *h, const int ndims[3], int dim_zeta, co
 /* ----------------------------------------------------------------------------------- pointwise, id 21 */
 void gvec_hmap_eval(const gvec_hmap *h, const double q[3], double x[3]) {
   double q1 = q[0], q2 = q[1], zeta = q[2];
-  if (h->which_hmap == 21) {
+  if (h->which_hmap == 1) {
+    RZ_eval(q, x);
+  } else if (h->which_hmap == 21) {
     double X0[3], T[3], N[3], B[3], Np[3], Bp[3];
     gvec_hmap_axisNB_eval_TNB(h, zeta, X0, T, N, B, Np, Bp, NULL, NULL, NULL);
     for (int i = 0; i < 3; i++) x[i] = X0[i] + (q1 * N[i] + q2 * B[i]);
@@ -650,7 +749,10 @@ void gvec_hmap_eval(const gvec_hmap *h, const double q[3], double x[3]) {
 }
 
 void gvec_hmap_eval_aux(const gvec_hmap *h, double q1, double q2, const gvec_hmap_aux *xv, double x[3]) {
-  if (h->which_hmap == 21)
+  if (h->which_hmap == 1) {
+    const double q[3] = {q1, q2, xv->zeta};
+    RZ_eval(q, x);
+  } else if (h->which_hmap == 21)
     for (int i = 0; i < 3; i++) x[i] = xv->X0[i] + (q1 * xv->N[i] + q2 * xv->B[i]);
   else
     for (int i = 0; i < 3; i++) x[i] = xv->X0[i] + xv->sigma * (q1 * xv->N[i] + q2 * xv->B[i]);
@@ -658,7 +760,9 @@ void gvec_hmap_eval_aux(const gvec_hmap *h, double q1, double q2, const gvec_hma
 
 void gvec_hmap_eval_dxdq(const gvec_hmap *h, const double q[3], const double qv[3], double out[3]) {
   double q1 = q[0], q2 = q[1], zeta = q[2];
-  if (h->which_hmap == 21) {
+  if (h->which_hmap == 1) {
+    RZ_eval_dxdq(q, qv, out);
+  } else if (h->which_hmap == 21) {
     double X0[3], T[3], N[3], B[3], Np[3], Bp[3];
     gvec_hmap_axisNB_eval_TNB(h, zeta, X0, T, N, B, Np, Bp, NULL, NULL, NULL);
     for (int i = 0; i < 3; i++) out[i] = N[i] * qv[0] + B[i] * qv[1] + (T[i] + q1 * Np[i] + q2 * Bp[i]) * qv[2];
@@ -686,7 +790,10 @@ void gvec_hmap_eval_dxdq(const gvec_hmap *h, const double q[3], const double qv[
 
 void gvec_hmap_eval_dxdq_aux(const gvec_hmap *h, double q1, double q2, double q1v, double q2v, double q3v,
                              const gvec_hmap_aux *xv, double out[3]) {
-  if (h->which_hmap == 21) {
+  if (h->which_hmap == 1) {
+    const double q[3] = {q1, q2, xv->zeta}, qv[3] = {q1v, q2v, q3v};
+    RZ_eval_dxdq(q, qv, out);
+  } else if (h->which_hmap == 21) {
     for (int i = 0; i < 3; i++)
       out[i] = xv->N[i] * q1v + xv->B[i] * q2v + (xv->T[i] + q1 * xv->Np[i] + q2 * xv->Bp[i]) * q3v;
   } else {
@@ -699,7 +806,9 @@ void gvec_hmap_eval_dxdq_aux(const gvec_hmap *h, double q1, double q2, double q1
 
 void gvec_hmap_get_dx_dqi(const gvec_hmap *h, const double q[3], double d1[3], double d2[3], double d3[3]) {
   double q1 = q[0], q2 = q[1], zeta = q[2];
-  if (h->which_hmap == 21) {
+  if (h->which_hmap == 1) {
+    RZ_get_dx_dqi(q, d1, d2, d3);
+  } else if (h->which_hmap == 21) {
     double X0[3], T[3], N[3], B[3], Np[3], Bp[3];
     gvec_hmap_axisNB_eval_TNB(h, zeta, X0, T, N, B, Np, Bp, NULL, NULL, NULL);
     for (int i = 0; i < 3; i++) { d1[i] = N[i]; d2[i] = B[i]; d3[i] = T[i] + q1 * Np[i] + q2 * Bp[i]; }
@@ -716,7 +825,10 @@ void gvec_hmap_get_dx_dqi(const gvec_hmap *h, const double q[3], double d1[3], d
 
 void gvec_hmap_get_dx_dqi_aux(const gvec_hmap *h, double q1, double q2, const gvec_hmap_aux *xv, double d1[3],
                               double d2[3], double d3[3]) {
-  if (h->which_hmap == 21) {
+  if (h->which_hmap == 1) {
+    const double q[3] = {q1, q2, xv->zeta};
+    RZ_get_dx_dqi(q, d1, d2, d3);
+  } else if (h->which_hmap == 21) {
     for (int i = 0; i < 3; i++) { d1[i] = xv->N[i]; d2[i] = xv->B[i]; d3[i] = xv->T[i] + q1 * xv->Np[i] + q2 * xv->Bp[i]; }
   } else {
     for (int i = 0; i < 3; i++) {
@@ -745,7 +857,9 @@ void gvec_hmap_get_ddx_dqij(const gvec_hmap *h, const double q[3], double d11[3]
                             double d22[3], double d23[3], double d33[3]) {
   double q1 = q[0], q2 = q[1], zeta = q[2];
   for (int i = 0; i < 3; i++) { d11[i] = 0.0; d12[i] = 0.0; d22[i] = 0.0; }
-  if (h->which_hmap == 21) {
+  if (h->which_hmap == 1) {
+    RZ_get_ddx_dqij(q, d11, d12, d13, d22, d23, d33);
+  } else if (h->which_hmap == 21) {
     double X0[3], T[3], N[3], B[3], Np[3], Bp[3], Tp[3], Npp[3], Bpp[3];
     gvec_hmap_axisNB_eval_TNB(h, zeta, X0, T, N, B, Np, Bp, Tp, Npp, Bpp);
     for (int i = 0; i < 3; i++) { d13[i] = Np[i]; d23[i] = Bp[i]; d33[i] = Tp[i] + q1 * Npp[i] + q2 * Bpp[i]; }
@@ -759,7 +873,10 @@ void gvec_hmap_get_ddx_dqij(const gvec_hmap *h, const double q[3], double d11[3]
 void gvec_hmap_get_ddx_dqij_aux(const gvec_hmap *h, double q1, double q2, const gvec_hmap_aux *xv, double d11[3],
                                 double d12[3], double d13[3], double d22[3], double d23[3], double d33[3]) {
   for (int i = 0; i < 3; i++) { d11[i] = 0.0; d12[i] = 0.0; d22[i] = 0.0; }
-  if (h->which_hmap == 21) {
+  if (h->which_hmap == 1) {
+    const double q[3] = {q1, q2, xv->zeta};
+    RZ_get_ddx_dqij(q, d11, d12, d13, d22, d23, d33);
+  } else if (h->which_hmap == 21) {
     for (int i = 0; i < 3; i++) { d13[i] = xv->Np[i]; d23[i] = xv->Bp[i]; d33[i] = xv->Tp[i] + q1 * xv->Npp[i] + q2 * xv->Bpp[i]; }
   } else {
     frenet_ddx(q1, q2, xv->sigma, xv->lp, xv->kappa, xv->tau, xv->lp_p, xv->kappa_p, xv->tau_p, xv->T, xv->N, xv->B,
@@ -769,6 +886,7 @@ void gvec_hmap_get_ddx_dqij_aux(const gvec_hmap *h, double q1, double q2, const 
 
 double gvec_hmap_eval_Jh(const gvec_hmap *h, const double q[3]) {
   double q1 = q[0], q2 = q[1], zeta = q[2], r = zeta * h->nfp / TWOPI;
+  if (h->which_hmap == 1) return q1;
   if (h->which_hmap == 21) {
     double X0[3], T[3], N[3], B[3], Np[3], Bp[3], Tq[3], NxB[3];
     gvec_hmap_axisNB_eval_TNB(h, zeta, X0, T, N, B, Np, Bp, NULL, NULL, NULL);
@@ -792,6 +910,7 @@ double gvec_hmap_eval_Jh(const gvec_hmap *h, const double q[3]) {
 }
 
 double gvec_hmap_eval_Jh_aux(const gvec_hmap *h, double q1, double q2, const gvec_hmap_aux *xv) {
+  if (h->which_hmap == 1) return q1;
   if (h->which_hmap == 21) {
     double Tq[3];
     tq3(xv->T, xv->Np, xv->Bp, q1, q2, Tq);
@@ -813,6 +932,7 @@ static double axisNB_Jh_dq(double q1, double q2, double v1, double v2, double v3
 
 double gvec_hmap_eval_Jh_dq(const gvec_hmap *h, const double q[3], const double qv[3]) {
   double q1 = q[0], q2 = q[1], zeta = q[2];
+  if (h->which_hmap == 1) return qv[0];
   if (h->which_hmap == 21) {
     double X0[3], T[3], N[3], B[3], Np[3], Bp[3], Tp[3], Npp[3], Bpp[3], NxB[3], NxBp[3], NpxB[3];
     gvec_hmap_axisNB_eval_TNB(h, zeta, X0, T, N, B, Np, Bp, Tp, Npp, Bpp);
@@ -828,6 +948,7 @@ double gvec_hmap_eval_Jh_dq(const gvec_hmap *h, const double q[3], const double 
 
 double gvec_hmap_eval_Jh_dq_aux(const gvec_hmap *h, double q1, double q2, double q1v, double q2v, double q3v,
                                 const gvec_hmap_aux *xv) {
+  if (h->which_hmap == 1) return q1v;
   if (h->which_hmap == 21)
     return axisNB_Jh_dq(q1, q2, q1v, q2v, q3v, xv->T, xv->Np, xv->Bp, xv->Tp, xv->Npp, xv->Bpp, xv->NxB, xv->NxBp,
                         xv->NpxB);
@@ -837,6 +958,7 @@ double gvec_hmap_eval_Jh_dq_aux(const gvec_hmap *h, double q1, double q2, double
 
 double gvec_hmap_eval_gij(const gvec_hmap *h, const double qL[3], const double qG[3], const double qR[3]) {
   double q1 = qG[0], q2 = qG[1], zeta = qG[2];
+  if (h->which_hmap == 1) return RZ_eval_gij(qL, qG, qR);
   if (h->which_hmap == 21) {
     double X0[3], T[3], N[3], B[3], Np[3], Bp[3], Tq[3];
     gvec_hmap_axisNB_eval_TNB(h, zeta, X0, T, N, B, Np, Bp, NULL, NULL, NULL);
@@ -856,6 +978,10 @@ double gvec_hmap_eval_gij(const gvec_hmap *h, const double qL[3], const double q
 
 double gvec_hmap_eval_gij_aux(const gvec_hmap *h, double qL1, double qL2, double qL3, double q1, double q2, double qR1,
                               double qR2, double qR3, const gvec_hmap_aux *xv) {
+  if (h->which_hmap == 1) {
+    const double qL[3] = {qL1, qL2, qL3}, qG[3] = {q1, q2, xv->zeta}, qR[3] = {qR1, qR2, qR3};
+    return RZ_eval_gij(qL, qG, qR);
+  }
   if (h->which_hmap == 21) {
     double Tq[3];
     tq3(xv->T, xv->Np, xv->Bp, q1, q2, Tq);
@@ -897,6 +1023,7 @@ static double frenet_gij_dq(double qL1, double qL2, double qL3, double q1, doubl
 double gvec_hmap_eval_gij_dq(const gvec_hmap *h, const double qL[3], const double qG[3], const double qR[3],
                              const double qv[3]) {
   double q1 = qG[0], q2 = qG[1], zeta = qG[2];
+  if (h->which_hmap == 1) return RZ_eval_gij_dq(qL, qG, qR, qv);
   if (h->which_hmap == 21) {
     double X0[3], T[3], N[3], B[3], Np[3], Bp[3], Tp[3], Npp[3], Bpp[3];
     gvec_hmap_axisNB_eval_TNB(h, zeta, X0, T, N, B, Np, Bp, Tp, Npp, Bpp);
@@ -913,6 +1040,10 @@ double gvec_hmap_eval_gij_dq(const gvec_hmap *h, const double qL[3], const doubl
 double gvec_hmap_eval_gij_dq_aux(const gvec_hmap *h, double qL1, double qL2, double qL3, double q1, double q2,
                                  double qR1, double qR2, double qR3, double q1v, double q2v, double q3v,
                                  const gvec_hmap_aux *xv) {
+  if (h->which_hmap == 1) {
+    const double qL[3] = {qL1, qL2, qL3}, qG[3] = {q1, q2, xv->zeta}, qR[3] = {qR1, qR2, qR3}, qv[3] = {q1v, q2v, q3v};
+    return RZ_eval_gij_dq(qL, qG, qR, qv);
+  }
   if (h->which_hmap == 21)
     return axisNB_gij_dq(qL1, qL2, qL3, q1, q2, qR1, qR2, qR3, q1v, q2v, q3v, xv->T, xv->N, xv->B, xv->Np, xv->Bp,
                          xv->Tp, xv->Npp, xv->Bpp, xv->NpN, xv->NpB, xv->BpN, xv->BpB);

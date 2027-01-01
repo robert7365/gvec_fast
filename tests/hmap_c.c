@@ -21,11 +21,13 @@ static double *rd(const char *s, long *n) {
 static void pack_aux(const gvec_hmap *h, int n, const gvec_hmap_aux *x, double *a, int *nrow) {
   for (int j = 0; j < n; j++) {
     const gvec_hmap_aux *v = &x[j];
-    double *o = a + (size_t)(h->which_hmap == 21 ? 44 : 20) * j;
+    double *o = a + (size_t)(h->which_hmap == 21 ? 44 : (h->which_hmap == 1 ? 2 : 20)) * j;
     int k = 0;
 #define P3(f) do { o[k++] = (f)[0]; o[k++] = (f)[1]; o[k++] = (f)[2]; } while (0)
     o[k++] = v->zeta;
-    if (h->which_hmap == 21) {
+    if (h->which_hmap == 1) {
+      o[k++] = v->do_2nd_der ? 1.0 : 0.0;
+    } else if (h->which_hmap == 21) {
       P3(v->X0); P3(v->T); P3(v->N); P3(v->B); P3(v->Np); P3(v->Bp); P3(v->NxB); P3(v->NpxB); P3(v->NxBp);
       o[k++] = v->NN; o[k++] = v->BB; o[k++] = v->NB; o[k++] = v->NpN; o[k++] = v->NpB; o[k++] = v->BpN; o[k++] = v->BpB;
       P3(v->Tp); P3(v->Npp); P3(v->Bpp);
@@ -69,7 +71,7 @@ int main(int argc, char **argv) {
       gvec_hmap_axisNB_eval_TNB(&h, zl[i], t, t + 3, t + 6, t + 9, t + 12, t + 15, NULL, NULL, NULL);
     }
     cdump_r(C, nm("TNB1"), t1, 3, 3, 6, NZ, 0);
-  } else {
+  } else if (which == 20) {
     for (int i = 0; i < NZ; i++) {
       double *t = tnb + 15 * i;
       gvec_hmap_frenet_eval_X0(&h, zl[i], t, t + 3, t + 6, t + 9, t + 12);

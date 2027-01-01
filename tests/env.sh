@@ -7,7 +7,7 @@
 #                 default ~/gvec_v151/build_serial). The tests that need it are skipped when it is missing.
 #   GVEC_TMP      scratch directory (default ${TMPDIR:-/tmp})
 #   GVEC_CASE     the case used by the pygvec and Boozer tests (default axisNB_QH_nfp7)
-#   PYGVEC_CASES  cases of the pygvec evaluation test (default $GVEC_CASE)
+#   PYGVEC_CASES  cases of the pygvec evaluation test (default $GVEC_CASE, plus ellipstell_lowres if present)
 #   E2E_CASES     cases of the end-to-end test (default: every case in GVEC_REF with input/ and ref/)
 _GVEC_TREE=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 [ -f "$_GVEC_TREE/tests/env.local.sh" ] && source "$_GVEC_TREE/tests/env.local.sh"
@@ -19,7 +19,9 @@ fi
 : "${GVEC_F_BUILD:=$HOME/gvec_v151/build_serial}"
 : "${GVEC_TMP:=${TMPDIR:-/tmp}}"
 : "${GVEC_CASE:=axisNB_QH_nfp7}"
-: "${PYGVEC_CASES:=$GVEC_CASE}"
+if [ -z "$PYGVEC_CASES" ]; then   # the default case, plus a coordinate map 1 case if the reference set has one
+  PYGVEC_CASES=$GVEC_CASE; [ -d "$GVEC_REF/ellipstell_lowres" ] && PYGVEC_CASES="$PYGVEC_CASES ellipstell_lowres"
+fi
 export GVEC_REF GVEC_PY GVEC_BUILD GVEC_F_BUILD GVEC_TMP GVEC_CASE PYGVEC_CASES
 # system BLAS/LAPACK/netCDF-Fortran used to link the Fortran test drivers (Debian/Ubuntu multiarch path by default)
 : "${GVEC_SYSLIB:=/usr/lib/x86_64-linux-gnu}"

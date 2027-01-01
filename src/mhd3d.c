@@ -391,11 +391,45 @@ void gvec_mhd3d_init_LA_from_solution(gvec_mhd3d *m, gvec_solvar *U) {
   fprintf(gvec_out, "     init lambda took [ %s sec]\n", ffmt_F(b, 9, 2, gvec_get_time() - t0));
 }
 
+/* Legacy blend = EXP(-4*((s-1)/depth)**2) over the whole array of radial points. gfortran (objdump of mhd3d.F90.o)
+ * calls the libmvec SIMD exp for the array: _ZGVdN4v_exp for blocks of 4 points, _ZGVbN2v_exp for a block of 2, and
+ * the scalar exp for an odd last point. The SIMD routines round differently from the scalar exp (up to a few ulp). */
+#if defined(__x86_64__) && defined(GVEC_LIBMVEC)
+typedef double gv4d __attribute__((vector_size(32)));
+typedef double gv2d __attribute__((vector_size(16)));
+extern gv4d _ZGVdN4v_exp(gv4d);
+extern gv2d _ZGVbN2v_exp(gv2d);
+#endif
+static void blend_legacy_array(const double *s, int n, double depth, double *out) {
+  int i = 0;
+  for (int k = 0; k < n; k++) {
+    double t = (s[k] - 1.0) / depth;
+    out[k] = -4.0 * (t * t);
+  }
+#if defined(__x86_64__) && defined(GVEC_LIBMVEC)
+  for (; i + 4 <= n; i += 4) {
+    gv4d a, r;
+    memcpy(&a, out + i, sizeof a);
+    r = _ZGVdN4v_exp(a);
+    memcpy(out + i, &r, sizeof r);
+  }
+  if (i + 2 <= n) {
+    gv2d a, r;
+    memcpy(&a, out + i, sizeof a);
+    r = _ZGVbN2v_exp(a);
+    memcpy(out + i, &r, sizeof r);
+    i += 2;
+  }
+#endif
+  for (; i < n; i++) out[i] = exp(out[i]);
+}
+
 static double blend(double s, double depth, int mm, int type) {
   double shift = 1.0 - depth;
   if (type == BLEND_LEGACY) {
-    double t = (s - 1.0) / depth;
-    return exp(-4.0 * (t * t));
+    double v;
+    blend_legacy_array(&s, 1, depth, &v);
+    return v;
   } else if (s >= shift) {
     return __builtin_powi(cos(((s - shift) / (1.0 - shift) - 1.0) * PI_) / 2.0 + 0.5, mm);
   } else if (mm == 0) {
@@ -414,7 +448,10 @@ void gvec_mhd3d_add_boundary_perturbation(gvec_mhd3d *m, gvec_solvar *U) {
     double *g = gvec_malloc(sizeof(double) * (size_t)nB), *d = gvec_malloc(sizeof(double) * (size_t)nB);
     for (int im = 0; im < b->f.modes; im++) {
       Xb[v][im] = Xb[v][im] + Xp[v][im];
-      for (int i = 0; i < nB; i++) g[i] = blend(b->s.s_IP[i], m->boundary_perturb_depth, b->f.Xmn[2 * im], m->boundary_perturb_type) * Xp[v][im];
+      if (m->boundary_perturb_type == BLEND_LEGACY) blend_legacy_array(b->s.s_IP, nB, m->boundary_perturb_depth, g);
+      else
+        for (int i = 0; i < nB; i++) g[i] = blend(b->s.s_IP[i], m->boundary_perturb_depth, b->f.Xmn[2 * im], m->boundary_perturb_type);
+      for (int i = 0; i < nB; i++) g[i] = g[i] * Xp[v][im];
       gvec_sbase_initDOF(&b->s, g, d);
       for (int i = 0; i < nB; i++) Uv[v][i + (size_t)nB * im] = Uv[v][i + (size_t)nB * im] + d[i];
     }

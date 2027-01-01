@@ -42,6 +42,7 @@ a netCDF file) and 20 (Frenet frame).
 | 1 | number formatting, parameter parser, state files, CSV log, netCDF reader | byte-identical output; 220 374 formatted fields, 0 mismatches |
 | 2 | radial B-spline basis, Fourier and tensor basis, profiles | 304, 236 and 149 of 149 test dumps bit-identical |
 | 3 | maps 21 and 20, MHD energy, force, preconditioner, minimizer, restart | map 21 bit-identical end to end (up to 1104 iterations); map 20 within 1e-12 |
+| 3b | map 1 (torus R, Z), later | bit-identical on all ten GVEC examples that use it and need no VMEC input; see "Coordinate map 1" below |
 | 4 | state evaluation, PEST angles, Boozer transform, Python backend | 257 evaluated arrays per state bit-identical; Boozer arrays and 4000 Newton start points bit-identical |
 | 5 | single-core performance | 3.4-4.5x faster than Fortran, still bit-identical |
 | 6 | GPU (CUDA) | 1.9-2.4x per solver run on an RTX 3060, rounding-level differences |
@@ -65,6 +66,35 @@ routine, from the disassembly of `libGVEC.a`:
 
 Bit-identity holds for the compiler and CPU family used (gcc 13.3, x86-64 with AVX2/FMA) and netlib BLAS/LAPACK.
 Elsewhere the agreement is at rounding level, which is still within the acceptance rule.
+
+### Coordinate map 1 and two rounding patterns that only it exposed
+
+The map `hmap_RZ` (`x = (R cos zeta, -R sin zeta, Z)`, `docs/design/design_hmap_RZ.md`) was added after the Python
+backend, so that pygvec runs with an (R, Z) Fourier boundary (for example the W7-X example with a pressure profile)
+can use the C code. The map itself is a few lines; the unit comparison with the Fortran dumps was bit-identical once
+two expressions had the right fused multiply-add (see the design note). The end-to-end runs of the GVEC examples then
+exposed two places in the force and preconditioner code where the C port matched gfortran only by luck of the inputs:
+
+- **Vector body and scalar tail.** gfortran vectorises every `SUM(...)` loop of `BuildPrecond` in blocks of 4 and 2
+  points and finishes an odd count with a scalar loop. The scalar loop fuses some expressions differently from the
+  vector loops: for the X1 terms `D_tt` and `D_tz` the last point uses `fma(bt, Gh, 2t*inner)` where the body uses
+  `fma(2t, inner, bt*Gh)`. The C loops now spell out every rounded product and every fused one (`rmul`, `fma`), with
+  the tail variant for the last point of an odd count, instead of relying on the contraction choices of gcc. The
+  difference showed up as one last-bit difference in one of 728 sums after 73 iterations of a run with a varying
+  pressure profile.
+- **Radial `MATMUL` of the force.** gfortran's inline `MATMUL` is an in-order sum over the inner index with the last
+  product fused when the inner size `degGP + 1` is odd. All earlier cases had `degGP = 7`; the W7-X example has 8.
+  The C code now uses the same in-order routine as for the other sums (`gvec_fdot_acc`).
+
+One more difference was in the boundary perturbation of the `legacy` type: gfortran calls the vector libm `exp`
+(`_ZGVdN4v_exp` for blocks of 4 radial points, `_ZGVbN2v_exp` for 2, scalar `exp` for an odd last point), which rounds
+differently from the scalar `exp`. The C code calls the same routines in the same blocks.
+
+Result: the ten examples of GVEC v1.5.1 that use map 1 and need no VMEC file (`analytic_gs_elliptok`, seven
+`ellipstell_*`, `tilted_elliptok_hmap_RZ`, `w7x`) give state files and minimizer logs identical to the serial Fortran
+build, and the existing cases are unchanged. The `w7x` example, 100 iterations: Fortran 14.6 s, C 4.7 s. A full
+pygvec `gvec.run` of it with the zero-current Picard iteration: Fortran 138 s, C 77 s, identical state files and
+identical well depth, Mercier terms, iota and I_tor; with `GVEC_FAST_ZETA=1` they differ by at most 2.4e-9.
 
 ### Python backend
 
@@ -152,6 +182,6 @@ together with `GVEC_FAST_ZETA`.
 ## Not ported
 
 `gvec.coils` (Biot-Savart), `_state.minimize`, MPI, the Fortran visualisation outputs (`hmap_nvisu>0`,
-`visu1D/2D/3D>0`, `SFLout>-1`), `testlevel>0`, VMEC initialisation, the coordinate maps other than 21 and 20, the
+`visu1D/2D/3D>0`, `SFLout>-1`), `testlevel>0`, VMEC initialisation, the coordinate maps other than 1, 20 and 21, the
 discontinuous radial basis, the stand-alone SFL tool (`t_transform_sfl`). These raise `NotImplementedError` with the
 name of the parameter.

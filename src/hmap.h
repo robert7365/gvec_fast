@@ -1,8 +1,13 @@
 #ifndef GVEC_HMAP_H
 #define GVEC_HMAP_H
-/* Coordinate map h: (q1,q2,zeta) -> (x,y,z), GVEC v1.5.1 (src/hmap/hmap.F90, hmap_axisNB.F90, hmap_frenet.F90).
+/* Coordinate map h: (q1,q2,zeta) -> (x,y,z), GVEC v1.5.1 (src/hmap/hmap.F90, hmap_axisNB.F90, hmap_frenet.F90,
+ * hmap_RZ.F90).
  *   which_hmap = 21: axisNB, frame X0,N,B of a closed curve read from a "G-frame" netCDF file (production)
  *   which_hmap = 20: signed Frenet frame of a curve given by R,Z Fourier coefficients
+ *   which_hmap = 1:  torus, X1 = R, X2 = Z, zeta = toroidal angle (x = R cos(zeta), y = -R sin(zeta), z = Z);
+ *                    no parameters and no auxiliary data (the aux routines evaluate the pointwise ones at xv->zeta);
+ *                    nfp = -1 (taken from the parameter file "nfp"), n_max = 0
+ * Not ported: 3 (cylinder) and 10 (knot).
  * See docs/design_hmap.md. All 3-vectors are double[3]; arrays of points are Fortran column-major. */
 #include "fbase.h"
 
@@ -14,6 +19,7 @@ typedef struct {
   double NN, BB, NB, NpN, NpB, BpN, BpB;
   /* id 20 (X0, T, N, B shared with id 21) */
   double lp, kappa, tau, sigma, lp_p, kappa_p, tau_p;
+  /* id 1: only zeta and do_2nd_der are used */
 } gvec_hmap_aux;
 
 typedef struct {

@@ -18,7 +18,7 @@ EX=$UP/test-CI/examples
 [ -d "$EX" ] || { echo "GVEC examples not found: $EX (set GVEC_UPSTREAM)"; exit 1; }
 mkdir -p "$OUT"
 # case name in testcases/ = example name
-CASES="axisNB_QH_nfp7 axisNB_N3_knot axisNB_N2-12 frenet_QH_nfp7_untwisted"
+CASES="axisNB_QH_nfp7 axisNB_N3_knot axisNB_N2-12 frenet_QH_nfp7_untwisted ellipstell_lowres ellipstell_perturb_legacy ellipstell_iota_pres_bspl analytic_gs_elliptok w7x"
 run() {  # exe outdir threads
   rm -rf "$2"; mkdir -p "$2"; cp "$OUT/$c/input"/* "$2"/
   ( cd "$2" && OMP_NUM_THREADS=$3 "$1" parameter.ini > stdout.txt 2>&1 ) || { echo "  run failed: $2"; tail -5 "$2/stdout.txt"; exit 1; }
@@ -51,6 +51,8 @@ Reference cases for the tests in \`tests/\`. Each case has
 | \`axisNB_N3_knot\` | 21 | bit-identical |
 | \`axisNB_N2-12\` | 21 | bit-identical |
 | \`frenet_QH_nfp7_untwisted\` | 20 (Frenet frame) | states within 1e-12 (file \`ROUNDING\`) |
+| \`ellipstell_lowres\`, \`ellipstell_perturb_legacy\`, \`ellipstell_iota_pres_bspl\`, \`analytic_gs_elliptok\` | 1 (torus, X1 = R, X2 = Z) | bit-identical |
+| \`w7x\` | 1, varying pressure and iota polynomials, radial grid type 4 | bit-identical |
 
 Regenerate with \`tools/make_example_refs.sh\` (needs a GVEC $GV checkout and its Fortran build).
 EOF

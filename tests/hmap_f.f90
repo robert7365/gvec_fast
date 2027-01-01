@@ -1,4 +1,4 @@
-! Reference driver: GVEC v1.5.1 hmap (which_hmap 21 or 20) built through the parameter file, dumps tables,
+! Reference driver: GVEC v1.5.1 hmap (which_hmap 21, 20 or 1) built through the parameter file, dumps tables,
 ! auxiliary variables, eval_all and all pointwise routines (GVECDMP1 via MODgvec_dump). Mirror: hmap_c.c.
 ! usage: GVEC_DUMP_DIR=dir hmap_f <parameterfile> <which_hmap>
 PROGRAM hmap_f
@@ -8,6 +8,7 @@ PROGRAM hmap_f
   USE MODgvec_hmap,          ONLY: hmap_new, hmap_new_auxvar
   USE MODgvec_hmap_axisNB,   ONLY: t_hmap_axisNB, t_hmap_axisNB_auxvar
   USE MODgvec_hmap_frenet,   ONLY: t_hmap_frenet, t_hmap_frenet_auxvar
+  USE MODgvec_hmap_RZ,       ONLY: t_hmap_RZ, t_hmap_RZ_auxvar
   USE MODgvec_dump
   IMPLICIT NONE
   INTEGER, PARAMETER :: nz = 24, npt = 16
@@ -127,6 +128,11 @@ CONTAINS
                    x(j)%NN, x(j)%BB, x(j)%NB, x(j)%NpN, x(j)%NpB, x(j)%BpN, x(j)%BpB, &
                    MERGE(x(j)%Tp, z3, x(j)%do_2nd_der), MERGE(x(j)%Npp, z3, x(j)%do_2nd_der), &
                    MERGE(x(j)%Bpp, z3, x(j)%do_2nd_der)/)
+      END DO
+    TYPE IS(t_hmap_RZ_auxvar)
+      ALLOCATE(a(2,SIZE(x)))
+      DO j = 1, SIZE(x)
+        a(:,j) = (/x(j)%zeta, MERGE(1.0_wp, 0.0_wp, x(j)%do_2nd_der)/)
       END DO
     TYPE IS(t_hmap_frenet_auxvar)
       ALLOCATE(a(20,SIZE(x)))

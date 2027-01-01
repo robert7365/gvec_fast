@@ -30,9 +30,10 @@ run "netCDF reader vs Fortran and python"      bash "$T/run_nc_test.sh"
 run "radial grid/basis vs Fortran"             bash "$T/run_sbase_test.sh"
 run "Fourier/tensor basis vs Fortran"          bash "$T/run_fbase_test.sh"
 run "radial profiles vs Fortran"               bash "$T/run_profiles_test.sh"
-run "coordinate maps 21 and 20 vs Fortran"     bash "$T/run_hmap_test.sh"
+run "coordinate maps 1, 20, 21 vs Fortran"     bash "$T/run_hmap_test.sh"
 run "end-to-end runs vs Fortran reference"     bash "$T/run_e2e_test.sh"
 run "pygvec C backend vs Fortran backend"      bash "$T/run_pygvec_test.sh"
 run "Boozer transform vs Fortran backend"      bash "$T/run_boozer_test.sh"
+[ -d "$GVEC_REF/ellipstell_lowres" ] && run "Boozer transform, coordinate map 1"      bash "$T/run_boozer_test.sh" ellipstell_lowres
 echo "=== $fails failed group(s), $skips skipped"
 exit $fails
